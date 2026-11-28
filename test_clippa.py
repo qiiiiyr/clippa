@@ -1,10 +1,16 @@
 """Self-check for the offline parts of clippa: python test_clippa.py (needs ffmpeg; no keys, no network)."""
+import re
 import subprocess
 import tempfile
 from pathlib import Path
 
 import clippa
 import dashboard
+
+# every setting the bot reads is passed on by the workflow (a variable set on GitHub was silently ignored)
+workflow = (Path(__file__).resolve().parent / ".github/workflows/clip.yml").read_text()
+for name in set(re.findall(r'env\("([A-Z_]+)"', Path(clippa.__file__).read_text())):
+    assert f"          {name}: " in workflow, f"{name} is read by clippa.py but not passed in clip.yml"
 
 # peaks: highest first, never two inside one moment
 heat = [{"start_time": t, "end_time": t + 10, "value": v} for t, v in [(0, .1), (100, 1), (110, .9), (500, .8)]]
@@ -80,6 +86,24 @@ page = dashboard.build({"date": "d", "niches": [{"name": "A<b>", "views": 5, "to
 assert "<script>x" not in page and "A&lt;b&gt;" in page and "javascript" not in page.split("<tr>", 2)[-1].split("href")[0]
 assert "No scan yet" in dashboard.build({}, [])
 
+# pick: no key, the free pick; a key, Claude's; a key but Claude fails, the free pick (never zero clips because of Claude)
+real_env, real_ask = clippa.env, clippa.ask_claude
+asked = {"start": 100, "end": 120, "title": "wow"}
+clippa.env = lambda k, d=None: None
+assert clippa.pick(asked, None, [], 30, 90)["title"] == "wow"
+clippa.env = lambda k, d=None: "key" if k == "ANTHROPIC_API_KEY" else None
+clippa.ask_claude = lambda *a: {"title": "from claude"}
+assert clippa.pick(asked, None, [], 30, 90)["title"] == "from claude"
+
+
+def broken_claude(*a):
+    raise RuntimeError("400 bad request")
+
+
+clippa.ask_claude = broken_claude
+assert clippa.pick(asked, None, [], 30, 90)["title"] == "wow"
+clippa.env, clippa.ask_claude = real_env, real_ask
+
 # top_channels: the best channel of each niche in niche order, no repeats, so picks cover different games
 scanned = [{"top": [{"channel_id": "a", "views": 5}, {"channel_id": "b", "views": 7}]},
            {"top": [{"channel_id": "b", "views": 9}, {"channel_id": "a", "views": 4}, {"channel_id": "c", "views": 1}]},
@@ -101,7 +125,7 @@ clippa.ROOT, clippa.DATA, clippa.OUT, clippa.DRY_RUN = tmp, tmp / "data", tmp / 
 def tw(path, **p):
     if path == "games/top":
         return {"data": [{"id": "1", "name": "Minecraft"}, {"id": "2", "name": "Chess"},
-                         {"id": "3", "name": "Just Chatting"}]}
+                         {"id": "3", "name": "Just Chatting"}, {"id": "4", "name": "Fortnite"}]}
     if path == "users":
         return {"data": [{"id": "u1", "display_name": "B"}]}
     if "game_id" in p:  # the Spanish clip has more views but must not count towards the niche
@@ -117,6 +141,7 @@ def tw(path, **p):
                      {**clip, "vod_offset": 1200, "view_count": 100, "title": "tiny clip"},
                      {**clip, "vod_offset": 2000, "view_count": 20000, "title": "second minecraft clip"},
                      {**clip, "vod_offset": 2500, "view_count": 99000, "title": "chat clip", "game_id": "3"},
+                     {**clip, "video_id": "v2", "vod_offset": 3500, "view_count": 40000, "title": "clutch", "game_id": "4"},
                      {**clip, "vod_offset": 1500, "view_count": 90000, "title": "hola amigos", "language": "es"}]}
 
 
@@ -133,16 +158,20 @@ clippa.youtube_moments = lambda h: [{"url": "y", "start": 10, "end": 100, "views
                                     {"url": "y2", "start": 10, "end": 100, "views": 7, "channel": "Y",
                                      "title": "Day 4", "tags": []}]  # no niche: only the views floor stops it
 clippa.transcribe = lambda src, work: [{"word": "hey", "start": 31, "end": 31.4}]
-clippa.pick = lambda m, n, w, at, l: {"keep": True, "start": 28, "end": 50, "title": m["title"], "description": "d",
+clippa.pick = lambda m, n, w, at, l: {"keep": True, "start": 28, "end": 50, "description": "d",
+                                      "title": "BIKINI clutch" if m["title"] == "clutch" else m["title"],
                                       "hashtags": ["#mc", "fun times"]}
 clippa.upload_youtube = lambda *a: uploads.append(a) or "https://youtube.com/shorts/x"
 clippa.env = lambda k, d=None: {"YT_REFRESH_TOKEN": "r"}.get(k, d)
 clippa.main()
 seen = json.loads((tmp / "data/seen.json").read_text())
 # one clip per niche, and the right moments: not the Spanish clip (90k views), not the low-view ones
-assert [(s["url"], s["start"]) for s in seen] == [("y", 10), ("https://www.twitch.tv/videos/v1", 100)], seen
-assert [n["views"] for n in json.loads((tmp / "data/scan.json").read_text())["niches"]] == [300, 200, 100], "English only"
-assert all(s["youtube"].startswith("https") for s in seen) and len(uploads) == 2  # "nude" was never downloaded
+kept = [s for s in seen if s["keep"]]
+assert [(s["url"], s["start"]) for s in kept] == [("y", 10), ("https://www.twitch.tv/videos/v1", 100)], seen
+# the title Claude wrote had a blocked word: not uploaded, and remembered so it is not tried again
+assert [s["title"] for s in seen if not s["keep"]] == ["BIKINI clutch"], seen
+assert [n["views"] for n in json.loads((tmp / "data/scan.json").read_text())["niches"]] == [400, 300, 200, 100], "English only"
+assert all(s["youtube"].startswith("https") for s in kept) and len(uploads) == 2  # "nude" was never downloaded
 assert uploads[0][2] == "Day 3" and uploads[1][2] == "huge play" and "Credit: Strm er" in uploads[1][3] and uploads[0][4] == ["mc", "funtimes"]
 assert "Day 3" in (tmp / "docs/index.html").read_text()
 

@@ -265,10 +265,8 @@ def free_pick(m, niche, marked_at):
             "description": "", "hashtags": [t for t in (tag, "shorts") if t]}
 
 
-def pick(m, niche, words, marked_at, length):
+def ask_claude(m, niche, words, marked_at, length):
     """Claude chooses the clip boundaries and writes the post, inspired by the niche's most viewed clips."""
-    if not env("ANTHROPIC_API_KEY"):
-        return free_pick(m, niche, marked_at)
     inspo = "\n".join(f'- "{c["title"]}" ({c["views"]:,} views)' for c in (niche or {}).get("top", []))
     prompt = f"""You cut short vertical clips (YouTube Shorts) from livestreams.
 Stream: "{m['title']}" by {m['channel']}. This excerpt is {length:.0f} s long; viewers marked a highlight at about \
@@ -295,6 +293,17 @@ false if nothing here would work as a standalone clip."""
     if r.stop_reason != "end_turn":
         raise RuntimeError(f"Claude stopped with {r.stop_reason}")
     return json.loads(next(b.text for b in r.content if b.type == "text"))
+
+
+def pick(m, niche, words, marked_at, length):
+    """Claude's cut and title when there is a key; the free pick without one, or when Claude fails: it is an upgrade."""
+    if not env("ANTHROPIC_API_KEY"):
+        return free_pick(m, niche, marked_at)
+    try:
+        return ask_claude(m, niche, words, marked_at, length)
+    except Exception as e:  # a bad request or an outage must not turn into zero clips every day
+        print(f"  Claude failed, using the free pick: {e}")
+        return free_pick(m, niche, marked_at)
 
 
 def clamp(start, end, length):
