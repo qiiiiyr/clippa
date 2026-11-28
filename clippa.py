@@ -30,6 +30,12 @@ PRIVACY = env("PRIVACY") or "public"
 CLIPS_PER_RUN = int(env("CLIPS_PER_RUN") or 3)
 MIN_S, MAX_S = int(env("CLIP_MIN_SECONDS") or 15), int(env("CLIP_MAX_SECONDS") or 60)
 NICHES, PAD = 20, 30  # categories scanned (top 100 clips each), seconds kept around a moment
+LANG = env("CLIP_LANGUAGE") or "en"  # Twitch tags every clip with the broadcaster's language
+MIN_CLIP_VIEWS = int(env("MIN_CLIP_VIEWS") or 5000)  # "viral": this week's top-10 clips have a median of ~4,000
+TOP_CHANNELS = int(env("TOP_CHANNELS") or 5)
+# categories never clipped: Just Chatting is mostly suggestive streams that get Shorts age-restricted; "none" turns it off
+SKIP_NICHES = {n.strip() for n in (env("SKIP_NICHES") or "Just Chatting").split(",")}
+CLIPS_PER_NICHE = int(env("CLIPS_PER_NICHE") or 1)  # so one run is not three clips of the same game
 WEEK_AGO = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
@@ -79,12 +85,13 @@ def youtube_token():
 # ---------- 1. scan ----------
 
 def scan(tw):
-    """Rank the biggest Twitch categories (niches) by the total views of their top 100 clips this week."""
+    """Rank the biggest Twitch categories (niches) by the total views of their top 100 clips this week, in LANG."""
     niches = []
     for g in tw("games/top", first=NICHES)["data"]:
         clips = [{"title": c["title"], "views": c["view_count"], "channel": c["broadcaster_name"],
                   "channel_id": c["broadcaster_id"]}
-                 for c in tw("clips", game_id=g["id"], started_at=WEEK_AGO, first=100)["data"]]
+                 for c in tw("clips", game_id=g["id"], started_at=WEEK_AGO, first=100)["data"]
+                 if c["language"] == LANG]
         niches.append({"id": g["id"], "name": g["name"], "clips_scanned": len(clips),
                        "views": sum(c["views"] for c in clips),
                        "top": sorted(clips, key=lambda c: -c["views"])[:10]})
@@ -94,13 +101,23 @@ def scan(tw):
 
 # ---------- 2. find moments ----------
 
-def top_channels(niches, n=3):
-    """Ids of the channels whose clips got the most views across all scanned niches."""
-    views = {}
+def top_channels(niches, n=TOP_CHANNELS):
+    """Ids of n channels, the most viewed one of each niche in niche order, so the picks cover different games."""
+    picked = []
     for niche in niches:
+        views = {}
         for c in niche["top"]:
             views[c["channel_id"]] = views.get(c["channel_id"], 0) + c["views"]
-    return sorted(views, key=lambda i: -views[i])[:n]
+        best = [i for i in sorted(views, key=lambda i: -views[i]) if i not in picked]
+        picked += best[:1]
+        if len(picked) == n:
+            break
+    return picked
+
+
+def channels(tw, logins, niches):
+    """The Twitch channels to clip: the ones listed in sources.json, else the best channel of each usable niche."""
+    return tw("users", login=logins)["data"] if logins else tw("users", id=top_channels(usable(niches)))["data"]
 
 
 def twitch_moments(tw, users):
@@ -108,11 +125,14 @@ def twitch_moments(tw, users):
     moments = []
     for u in users:
         for c in tw("clips", broadcaster_id=u["id"], started_at=WEEK_AGO, first=20)["data"]:
+            if c["language"] != LANG or c["view_count"] < MIN_CLIP_VIEWS:
+                continue
             vod = c["video_id"] and c["vod_offset"] is not None
             start = c["vod_offset"] if vod else 0
             moments.append({"url": f"https://www.twitch.tv/videos/{c['video_id']}" if vod else c["url"],
                             "start": start, "end": start + c["duration"], "game_id": c["game_id"],
-                            "views": c["view_count"], "channel": c["broadcaster_name"], "title": c["title"]})
+                            "views": c["view_count"], "channel": c["broadcaster_name"],
+                            "title": clean_title(c["title"], c["broadcaster_name"])})
     return moments
 
 
@@ -139,10 +159,13 @@ def youtube_moments(handles, half=45):
                 info = e and full.extract_info(e["url"], download=False)
                 if not info or info.get("live_status") not in ("was_live", "not_live"):  # skip live and upcoming
                     continue
+                if not (info.get("language") or LANG).startswith(LANG):  # language is often missing: then keep it
+                    continue
                 for mid, value in peaks(info.get("heatmap") or [], half=half):
                     moments.append({"url": info["webpage_url"], "start": max(0, mid - half), "end": mid + half,
                                     "views": int(value * (info.get("view_count") or 0)), "channel": info["channel"],
-                                    "title": info["title"], "tags": info.get("tags") or []})
+                                    "title": clean_title(info["title"], info["channel"]),
+                                    "tags": info.get("tags") or []})
     return moments
 
 
@@ -157,8 +180,19 @@ def rank(moments, niches):
 
 
 # titles that get Shorts age-restricted, limited or struck; matched as whole words, any case
-BLOCKED = re.compile(r"\b(nudes?|naked|nsfw|porn\w*|sex\w*|horny|boobs?|tits|titties|dick|pussy|onlyfans|rape|kys|"
-                     r"fuck\w*|(bull)?shit(s|ty)?|bitch\w*|n[i1]gg\w*|f[a4]gg?\w*|retard\w*)\b", re.I)
+BLOCKED = re.compile(r"\b(nudes?|naked|topless|nsfw|porn\w*|sex\w*|horny|boobs?|tits|titties|nipples?|dick|pussy|"
+                     r"onlyfans|hentai|milf|bikini|lingerie|twerk\w*|thots?|goon(er|ers|ing)?|rape|kys|fuck\w*|"
+                     r"(bull)?shit(s|ty)?|bitch\w*|n[i1]gg\w*|f[a4]gg?\w*|retard\w*)\b", re.I)
+
+
+def clean_title(title, channel):
+    """Viewers' clip titles carry chat commands ("!cam2 !s"): drop them, and never return an empty title."""
+    return re.sub(r"(^|\s)![\w-]+", " ", title).strip() or f"{channel} clip"
+
+
+def usable(niches):
+    """The niches that may be clipped: the scan ranking minus SKIP_NICHES."""
+    return [n for n in niches if n["name"] not in SKIP_NICHES]
 
 
 def blocked(m):
@@ -373,15 +407,17 @@ def main():
 
     logins = sources.get("twitch", [])
     # no channels listed: clip the most viewed channels from the scan (check they allow clipping)
-    users = tw("users", login=logins)["data"] if logins else tw("users", id=top_channels(niches))["data"]
+    users = channels(tw, logins, niches)
     print("Clipping Twitch channels:", ", ".join(u["display_name"] for u in users) or "none")
-    moments = rank(twitch_moments(tw, users) + youtube_moments(sources.get("youtube", [])), niches)
+    found = twitch_moments(tw, users) + youtube_moments(sources.get("youtube", []))
     by_id = {n["id"]: n for n in niches}
-    done, made = list(seen), 0
+    moments = [m for m in rank([m for m in found if m["views"] >= MIN_CLIP_VIEWS], niches)
+               if by_id.get(m["niche"], {}).get("name") not in SKIP_NICHES]
+    done, made, per_niche = list(seen), 0, {}
     for m in moments:
         if made >= CLIPS_PER_RUN:
             break
-        if seen_before(m, done):
+        if seen_before(m, done) or per_niche.get(m["niche"], 0) >= CLIPS_PER_NICHE:
             continue
         if blocked(m):
             print(f"skipped (blocked word in title): {m['channel']} @ {m['start']:.0f}s")
@@ -394,6 +430,7 @@ def main():
             continue
         done.append(record)
         made += record["keep"]
+        per_niche[m["niche"]] = per_niche.get(m["niche"], 0) + record["keep"]
         if not DRY_RUN:
             save(DATA / "seen.json", done)
     dashboard.write(load(DATA / "scan.json", {}), load(DATA / "seen.json", []), ROOT / "docs" / "index.html")

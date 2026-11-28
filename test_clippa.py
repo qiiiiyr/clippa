@@ -27,10 +27,28 @@ assert not clippa.seen_before({"url": "a", "start": 300}, seen)
 assert not clippa.seen_before({"url": "b", "start": 100}, seen)
 
 # blocklist: whole words in any case; normal words that contain them are fine
-for bad in ["nude", "NUDES lol", "ohne says GTA 6 beats porn", "Sexy dance", "what the fuck"]:
+for bad in ["nude", "NUDES lol", "ohne says GTA 6 beats porn", "Sexy dance", "what the fuck", "BIKINI STREAM",
+            "gooner arc", "twerking in vc", "Topless?!"]:
     assert clippa.blocked({"title": bad}), bad
-for fine in ["MANDY WALKED IN", "Essex trip", "Dickens novel", "Scunthorpe", "shitake? no, shiitake"]:
+for fine in ["MANDY WALKED IN", "Essex trip", "Dickens novel", "Scunthorpe", "shitake? no, shiitake", "The Goonies", "Bikinibottom speedrun"]:
     assert not clippa.blocked({"title": fine}), fine
+
+# clean_title: chat commands go, normal "!" stays, never empty
+assert clippa.clean_title("GTA6 (95%) BIKINI STREAM !cam2 !s !gooner", "x") == "GTA6 (95%) BIKINI STREAM"
+assert clippa.clean_title("!clip !s", "Kai") == "Kai clip"
+assert clippa.clean_title("NO WAY!!! wow! it works", "x") == "NO WAY!!! wow! it works"
+
+# usable: skipped categories drop out of the niche list that channels are picked from
+assert [n["name"] for n in clippa.usable([{"name": "Just Chatting"}, {"name": "Chess"}])] == ["Chess"]
+
+# channels: listed logins win; otherwise the top channel of each usable niche, never one from a skipped niche
+asked = []
+fake_tw = lambda path, **p: asked.append(p) or {"data": []}
+two = [{"name": "Just Chatting", "top": [{"channel_id": "chat", "views": 9}]},
+       {"name": "Chess", "top": [{"channel_id": "knight", "views": 1}]}]
+clippa.channels(fake_tw, ["a"], two)
+clippa.channels(fake_tw, [], two)
+assert asked == [{"login": ["a"]}, {"id": ["knight"]}], asked
 
 # clamp: model boundaries forced into the file and into 15-60 s
 assert clippa.clamp(-5, 200, 120) == (0, 60)
@@ -62,10 +80,12 @@ page = dashboard.build({"date": "d", "niches": [{"name": "A<b>", "views": 5, "to
 assert "<script>x" not in page and "A&lt;b&gt;" in page and "javascript" not in page.split("<tr>", 2)[-1].split("href")[0]
 assert "No scan yet" in dashboard.build({}, [])
 
-# top_channels: summed across niches, most viewed first
+# top_channels: the best channel of each niche in niche order, no repeats, so picks cover different games
 scanned = [{"top": [{"channel_id": "a", "views": 5}, {"channel_id": "b", "views": 7}]},
-           {"top": [{"channel_id": "a", "views": 4}, {"channel_id": "c", "views": 1}]}]
-assert clippa.top_channels(scanned, n=2) == ["a", "b"]
+           {"top": [{"channel_id": "b", "views": 9}, {"channel_id": "a", "views": 4}, {"channel_id": "c", "views": 1}]},
+           {"top": [{"channel_id": "d", "views": 2}]}]
+assert clippa.top_channels(scanned, n=3) == ["b", "a", "d"]
+assert clippa.top_channels(scanned, n=1) == ["b"]
 
 # free_pick: no Claude key keeps the marked moment, source title and a niche hashtag
 fp = clippa.free_pick({"start": 100, "end": 120, "title": "wow"}, {"name": "Grand Theft Auto V"}, 30)
@@ -80,16 +100,24 @@ clippa.ROOT, clippa.DATA, clippa.OUT, clippa.DRY_RUN = tmp, tmp / "data", tmp / 
 
 def tw(path, **p):
     if path == "games/top":
-        return {"data": [{"id": "1", "name": "Minecraft"}, {"id": "2", "name": "Chess"}]}
+        return {"data": [{"id": "1", "name": "Minecraft"}, {"id": "2", "name": "Chess"},
+                         {"id": "3", "name": "Just Chatting"}]}
     if path == "users":
         return {"data": [{"id": "u1", "display_name": "B"}]}
-    if "game_id" in p:
+    if "game_id" in p:  # the Spanish clip has more views but must not count towards the niche
         return {"data": [{"title": "g", "view_count": 100 * int(p["game_id"]), "broadcaster_name": "B",
-                          "broadcaster_id": "u1"}]}
-    clip = {"video_id": "v1", "duration": 20, "game_id": "1", "broadcaster_name": "Strm er", "url": "c"}
-    return {"data": [{**clip, "vod_offset": 100, "view_count": 50, "title": "huge play"},
-                     {**clip, "vod_offset": 130, "view_count": 40, "title": "same moment"},
-                     {**clip, "vod_offset": 900, "view_count": 30, "title": "nude"}]}
+                          "broadcaster_id": "u1", "language": "en"},
+                         {"title": "hola", "view_count": 10 ** 6, "broadcaster_name": "Z", "broadcaster_id": "u9",
+                          "language": "es"}]}
+    clip = {"video_id": "v1", "duration": 20, "game_id": "1", "broadcaster_name": "Strm er", "url": "c",
+            "language": "en"}
+    return {"data": [{**clip, "vod_offset": 100, "view_count": 50000, "title": "huge play !cam2"},
+                     {**clip, "vod_offset": 130, "view_count": 40000, "title": "same moment"},
+                     {**clip, "vod_offset": 900, "view_count": 30000, "title": "nude"},
+                     {**clip, "vod_offset": 1200, "view_count": 100, "title": "tiny clip"},
+                     {**clip, "vod_offset": 2000, "view_count": 20000, "title": "second minecraft clip"},
+                     {**clip, "vod_offset": 2500, "view_count": 99000, "title": "chat clip", "game_id": "3"},
+                     {**clip, "vod_offset": 1500, "view_count": 90000, "title": "hola amigos", "language": "es"}]}
 
 
 def fake_download(m, work):
@@ -100,8 +128,10 @@ def fake_download(m, work):
 
 uploads = []
 clippa.twitch, clippa.youtube_token, clippa.download = lambda: tw, lambda: "tok", fake_download
-clippa.youtube_moments = lambda h: [{"url": "y", "start": 10, "end": 100, "views": 5, "channel": "Y",
-                                     "title": "Day 3", "tags": ["chess"]}]
+clippa.youtube_moments = lambda h: [{"url": "y", "start": 10, "end": 100, "views": 60000, "channel": "Y",
+                                     "title": "Day 3", "tags": ["chess"]},
+                                    {"url": "y2", "start": 10, "end": 100, "views": 7, "channel": "Y",
+                                     "title": "Day 4", "tags": []}]  # no niche: only the views floor stops it
 clippa.transcribe = lambda src, work: [{"word": "hey", "start": 31, "end": 31.4}]
 clippa.pick = lambda m, n, w, at, l: {"keep": True, "start": 28, "end": 50, "title": m["title"], "description": "d",
                                       "hashtags": ["#mc", "fun times"]}
@@ -109,9 +139,11 @@ clippa.upload_youtube = lambda *a: uploads.append(a) or "https://youtube.com/sho
 clippa.env = lambda k, d=None: {"YT_REFRESH_TOKEN": "r"}.get(k, d)
 clippa.main()
 seen = json.loads((tmp / "data/seen.json").read_text())
-assert [s["url"] for s in seen] == ["y", "https://www.twitch.tv/videos/v1"], seen
+# one clip per niche, and the right moments: not the Spanish clip (90k views), not the low-view ones
+assert [(s["url"], s["start"]) for s in seen] == [("y", 10), ("https://www.twitch.tv/videos/v1", 100)], seen
+assert [n["views"] for n in json.loads((tmp / "data/scan.json").read_text())["niches"]] == [300, 200, 100], "English only"
 assert all(s["youtube"].startswith("https") for s in seen) and len(uploads) == 2  # "nude" was never downloaded
-assert uploads[0][2] == "Day 3" and "Credit: Strm er" in uploads[1][3] and uploads[0][4] == ["mc", "funtimes"]
+assert uploads[0][2] == "Day 3" and uploads[1][2] == "huge play" and "Credit: Strm er" in uploads[1][3] and uploads[0][4] == ["mc", "funtimes"]
 assert "Day 3" in (tmp / "docs/index.html").read_text()
 
 # posting on without a YouTube login stops instead of marking moments done
