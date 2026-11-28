@@ -25,6 +25,10 @@ jobs:
           cache: pip
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-dejavu-core fonts-noto-core
       - run: pip install -r requirements.txt
+      - uses: actions/cache@v4 # the free caption model (~150 MB) is not downloaded again every day
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-base
       - run: python test_clippa.py
       - run: python clippa.py
         env:
@@ -45,6 +49,11 @@ jobs:
           CLIP_MAX_SECONDS: ${{ vars.CLIP_MAX_SECONDS }}
           CLIPS_PER_RUN: ${{ vars.CLIPS_PER_RUN }}
           PRIVACY: ${{ vars.PRIVACY }}
+          CLIP_LANGUAGE: ${{ vars.CLIP_LANGUAGE }}
+          MIN_CLIP_VIEWS: ${{ vars.MIN_CLIP_VIEWS }}
+          TOP_CHANNELS: ${{ vars.TOP_CHANNELS }}
+          SKIP_NICHES: ${{ vars.SKIP_NICHES }}
+          CLIPS_PER_NICHE: ${{ vars.CLIPS_PER_NICHE }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
