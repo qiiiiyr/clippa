@@ -27,10 +27,28 @@ assert not clippa.seen_before({"url": "a", "start": 300}, seen)
 assert not clippa.seen_before({"url": "b", "start": 100}, seen)
 
 # blocklist: whole words in any case; normal words that contain them are fine
-for bad in ["nude", "NUDES lol", "ohne says GTA 6 beats porn", "Sexy dance", "what the fuck"]:
+for bad in ["nude", "NUDES lol", "ohne says GTA 6 beats porn", "Sexy dance", "what the fuck", "BIKINI STREAM",
+            "gooner arc", "twerking in vc", "Topless?!"]:
     assert clippa.blocked({"title": bad}), bad
-for fine in ["MANDY WALKED IN", "Essex trip", "Dickens novel", "Scunthorpe", "shitake? no, shiitake"]:
+for fine in ["MANDY WALKED IN", "Essex trip", "Dickens novel", "Scunthorpe", "shitake? no, shiitake", "The Goonies", "Bikinibottom speedrun"]:
     assert not clippa.blocked({"title": fine}), fine
+
+# clean_title: chat commands go, normal "!" stays, never empty
+assert clippa.clean_title("GTA6 (95%) BIKINI STREAM !cam2 !s !gooner", "x") == "GTA6 (95%) BIKINI STREAM"
+assert clippa.clean_title("!clip !s", "Kai") == "Kai clip"
+assert clippa.clean_title("NO WAY!!! wow! it works", "x") == "NO WAY!!! wow! it works"
+
+# usable: skipped categories drop out of the niche list that channels are picked from
+assert [n["name"] for n in clippa.usable([{"name": "Just Chatting"}, {"name": "Chess"}])] == ["Chess"]
+
+# channels: listed logins win; otherwise the top channel of each usable niche, never one from a skipped niche
+asked = []
+fake_tw = lambda path, **p: asked.append(p) or {"data": []}
+two = [{"name": "Just Chatting", "top": [{"channel_id": "chat", "views": 9}]},
+       {"name": "Chess", "top": [{"channel_id": "knight", "views": 1}]}]
+clippa.channels(fake_tw, ["a"], two)
+clippa.channels(fake_tw, [], two)
+assert asked == [{"login": ["a"]}, {"id": ["knight"]}], asked
 
 # clamp: model boundaries forced into the file and into 15-60 s
 assert clippa.clamp(-5, 200, 120) == (0, 60)
@@ -82,7 +100,8 @@ clippa.ROOT, clippa.DATA, clippa.OUT, clippa.DRY_RUN = tmp, tmp / "data", tmp / 
 
 def tw(path, **p):
     if path == "games/top":
-        return {"data": [{"id": "1", "name": "Minecraft"}, {"id": "2", "name": "Chess"}]}
+        return {"data": [{"id": "1", "name": "Minecraft"}, {"id": "2", "name": "Chess"},
+                         {"id": "3", "name": "Just Chatting"}]}
     if path == "users":
         return {"data": [{"id": "u1", "display_name": "B"}]}
     if "game_id" in p:  # the Spanish clip has more views but must not count towards the niche
@@ -92,11 +111,12 @@ def tw(path, **p):
                           "language": "es"}]}
     clip = {"video_id": "v1", "duration": 20, "game_id": "1", "broadcaster_name": "Strm er", "url": "c",
             "language": "en"}
-    return {"data": [{**clip, "vod_offset": 100, "view_count": 50000, "title": "huge play"},
+    return {"data": [{**clip, "vod_offset": 100, "view_count": 50000, "title": "huge play !cam2"},
                      {**clip, "vod_offset": 130, "view_count": 40000, "title": "same moment"},
                      {**clip, "vod_offset": 900, "view_count": 30000, "title": "nude"},
                      {**clip, "vod_offset": 1200, "view_count": 100, "title": "tiny clip"},
                      {**clip, "vod_offset": 2000, "view_count": 20000, "title": "second minecraft clip"},
+                     {**clip, "vod_offset": 2500, "view_count": 99000, "title": "chat clip", "game_id": "3"},
                      {**clip, "vod_offset": 1500, "view_count": 90000, "title": "hola amigos", "language": "es"}]}
 
 
@@ -121,9 +141,9 @@ clippa.main()
 seen = json.loads((tmp / "data/seen.json").read_text())
 # one clip per niche, and the right moments: not the Spanish clip (90k views), not the low-view ones
 assert [(s["url"], s["start"]) for s in seen] == [("y", 10), ("https://www.twitch.tv/videos/v1", 100)], seen
-assert [n["views"] for n in json.loads((tmp / "data/scan.json").read_text())["niches"]] == [200, 100], "English only"
+assert [n["views"] for n in json.loads((tmp / "data/scan.json").read_text())["niches"]] == [300, 200, 100], "English only"
 assert all(s["youtube"].startswith("https") for s in seen) and len(uploads) == 2  # "nude" was never downloaded
-assert uploads[0][2] == "Day 3" and "Credit: Strm er" in uploads[1][3] and uploads[0][4] == ["mc", "funtimes"]
+assert uploads[0][2] == "Day 3" and uploads[1][2] == "huge play" and "Credit: Strm er" in uploads[1][3] and uploads[0][4] == ["mc", "funtimes"]
 assert "Day 3" in (tmp / "docs/index.html").read_text()
 
 # posting on without a YouTube login stops instead of marking moments done

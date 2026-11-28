@@ -24,7 +24,7 @@ accurate). Add a key later to upgrade that step.
 2. Transcription (faster, more accurate captions): <https://platform.openai.com> → API keys. Save as `OPENAI_API_KEY`.
 3. Optional repository **variables** (not secrets); the defaults are shown: `CLIP_MODEL=claude-opus-5-5`,
    `CLIP_EFFORT=xhigh` (one call per clip picks the cut and writes title, description and hashtags),
-   `WHISPER_MODEL=whisper-1`, `CLIP_MIN_SECONDS=15`, `CLIP_MAX_SECONDS=60`, `CLIPS_PER_RUN=3`, `CLIPS_PER_NICHE=1`, `CLIP_LANGUAGE=en`, `MIN_CLIP_VIEWS=5000`, `TOP_CHANNELS=5`.
+   `WHISPER_MODEL=whisper-1`, `CLIP_MIN_SECONDS=15`, `CLIP_MAX_SECONDS=60`, `CLIPS_PER_RUN=3`, `CLIPS_PER_NICHE=1`, `CLIP_LANGUAGE=en`, `MIN_CLIP_VIEWS=5000`, `TOP_CHANNELS=5`, `SKIP_NICHES=Just Chatting` (comma-separated; `none` to clip everything).
 
 ## 2. Sources
 
@@ -34,7 +34,9 @@ accurate). Add a key later to upgrade that step.
 - **`sources.json`:** the channels clips are cut from: `"twitch"` takes channel logins (`"xqc"`), `"youtube"` takes
   @handles (`"@somechannel"`). Leave `"twitch"` empty and the bot picks 5 channels: the most viewed channel of each of the top niches in that
   week's scan, English only (the run log prints which). It only cuts clips with at least 5,000 views, and at most
-  one clip per niche per run, so a run is not three clips of the same game. Check that they allow clipping. The bot cuts the moments viewers clipped on Twitch and the "most replayed" parts of
+  one clip per niche per run, so a run is not three clips of the same game. Just Chatting is skipped (mostly
+  suggestive streams that get Shorts age-restricted). Titles with sexual words, strong swearing or slurs are skipped,
+  and chat commands like `!cam2` are removed from titles. Check that they allow clipping. The bot cuts the moments viewers clipped on Twitch and the "most replayed" parts of
   YouTube streams and videos (the last 3 of each per channel), hottest niche from the scan first.
 - **YouTube downloads:** `yt-dlp`, no key. YouTube often blocks cloud machines with "Sign in to confirm you're not a
   bot". Fix: in a private browser window sign in with a spare Google account, export youtube.com cookies with a
