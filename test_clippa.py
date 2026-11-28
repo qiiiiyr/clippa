@@ -62,10 +62,12 @@ page = dashboard.build({"date": "d", "niches": [{"name": "A<b>", "views": 5, "to
 assert "<script>x" not in page and "A&lt;b&gt;" in page and "javascript" not in page.split("<tr>", 2)[-1].split("href")[0]
 assert "No scan yet" in dashboard.build({}, [])
 
-# top_channels: summed across niches, most viewed first
+# top_channels: the best channel of each niche in niche order, no repeats, so picks cover different games
 scanned = [{"top": [{"channel_id": "a", "views": 5}, {"channel_id": "b", "views": 7}]},
-           {"top": [{"channel_id": "a", "views": 4}, {"channel_id": "c", "views": 1}]}]
-assert clippa.top_channels(scanned, n=2) == ["a", "b"]
+           {"top": [{"channel_id": "b", "views": 9}, {"channel_id": "a", "views": 4}, {"channel_id": "c", "views": 1}]},
+           {"top": [{"channel_id": "d", "views": 2}]}]
+assert clippa.top_channels(scanned, n=3) == ["b", "a", "d"]
+assert clippa.top_channels(scanned, n=1) == ["b"]
 
 # free_pick: no Claude key keeps the marked moment, source title and a niche hashtag
 fp = clippa.free_pick({"start": 100, "end": 120, "title": "wow"}, {"name": "Grand Theft Auto V"}, 30)
@@ -83,13 +85,19 @@ def tw(path, **p):
         return {"data": [{"id": "1", "name": "Minecraft"}, {"id": "2", "name": "Chess"}]}
     if path == "users":
         return {"data": [{"id": "u1", "display_name": "B"}]}
-    if "game_id" in p:
+    if "game_id" in p:  # the Spanish clip has more views but must not count towards the niche
         return {"data": [{"title": "g", "view_count": 100 * int(p["game_id"]), "broadcaster_name": "B",
-                          "broadcaster_id": "u1"}]}
-    clip = {"video_id": "v1", "duration": 20, "game_id": "1", "broadcaster_name": "Strm er", "url": "c"}
-    return {"data": [{**clip, "vod_offset": 100, "view_count": 50, "title": "huge play"},
-                     {**clip, "vod_offset": 130, "view_count": 40, "title": "same moment"},
-                     {**clip, "vod_offset": 900, "view_count": 30, "title": "nude"}]}
+                          "broadcaster_id": "u1", "language": "en"},
+                         {"title": "hola", "view_count": 10 ** 6, "broadcaster_name": "Z", "broadcaster_id": "u9",
+                          "language": "es"}]}
+    clip = {"video_id": "v1", "duration": 20, "game_id": "1", "broadcaster_name": "Strm er", "url": "c",
+            "language": "en"}
+    return {"data": [{**clip, "vod_offset": 100, "view_count": 50000, "title": "huge play"},
+                     {**clip, "vod_offset": 130, "view_count": 40000, "title": "same moment"},
+                     {**clip, "vod_offset": 900, "view_count": 30000, "title": "nude"},
+                     {**clip, "vod_offset": 1200, "view_count": 100, "title": "tiny clip"},
+                     {**clip, "vod_offset": 2000, "view_count": 20000, "title": "second minecraft clip"},
+                     {**clip, "vod_offset": 1500, "view_count": 90000, "title": "hola amigos", "language": "es"}]}
 
 
 def fake_download(m, work):
@@ -100,8 +108,10 @@ def fake_download(m, work):
 
 uploads = []
 clippa.twitch, clippa.youtube_token, clippa.download = lambda: tw, lambda: "tok", fake_download
-clippa.youtube_moments = lambda h: [{"url": "y", "start": 10, "end": 100, "views": 5, "channel": "Y",
-                                     "title": "Day 3", "tags": ["chess"]}]
+clippa.youtube_moments = lambda h: [{"url": "y", "start": 10, "end": 100, "views": 60000, "channel": "Y",
+                                     "title": "Day 3", "tags": ["chess"]},
+                                    {"url": "y2", "start": 10, "end": 100, "views": 7, "channel": "Y",
+                                     "title": "Day 4", "tags": []}]  # no niche: only the views floor stops it
 clippa.transcribe = lambda src, work: [{"word": "hey", "start": 31, "end": 31.4}]
 clippa.pick = lambda m, n, w, at, l: {"keep": True, "start": 28, "end": 50, "title": m["title"], "description": "d",
                                       "hashtags": ["#mc", "fun times"]}
@@ -109,7 +119,9 @@ clippa.upload_youtube = lambda *a: uploads.append(a) or "https://youtube.com/sho
 clippa.env = lambda k, d=None: {"YT_REFRESH_TOKEN": "r"}.get(k, d)
 clippa.main()
 seen = json.loads((tmp / "data/seen.json").read_text())
-assert [s["url"] for s in seen] == ["y", "https://www.twitch.tv/videos/v1"], seen
+# one clip per niche, and the right moments: not the Spanish clip (90k views), not the low-view ones
+assert [(s["url"], s["start"]) for s in seen] == [("y", 10), ("https://www.twitch.tv/videos/v1", 100)], seen
+assert [n["views"] for n in json.loads((tmp / "data/scan.json").read_text())["niches"]] == [200, 100], "English only"
 assert all(s["youtube"].startswith("https") for s in seen) and len(uploads) == 2  # "nude" was never downloaded
 assert uploads[0][2] == "Day 3" and "Credit: Strm er" in uploads[1][3] and uploads[0][4] == ["mc", "funtimes"]
 assert "Day 3" in (tmp / "docs/index.html").read_text()
