@@ -105,6 +105,49 @@ clippa.ask_claude = broken_claude
 assert clippa.pick(asked, None, [], 30, 90)["title"] == "that was crazy"
 clippa.env, clippa.ask_claude = real_env, real_ask
 
+# youtube_moments with a fake yt-dlp: streams and videos both read; live, upcoming, unreadable and non-English
+# ones skipped; the log says what was listed and read, so a blocked channel is visible
+import contextlib
+import io
+infos = {"s1": "was_live", "v1": "not_live", "l1": "is_live", "u1": "is_upcoming", "es": "not_live"}
+
+
+class FakeYdl:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        pass
+
+    def extract_info(self, url, download):
+        if url.endswith("/streams"):
+            return {"entries": [{"url": "s1"}, {"url": "l1"}, None]}
+        if url.endswith("/videos"):
+            return {"entries": [{"url": "v1"}, {"url": "u1"}, {"url": "es"}, {"url": "gone"}]}
+        if url.endswith("/gone-channel/streams"):
+            return None
+        if url == "gone":
+            return None
+        return {"live_status": infos[url], "heatmap": [{"start_time": 100, "end_time": 110, "value": 1}],
+                "webpage_url": url, "view_count": 10, "channel": "C", "title": "t", "language": "es" if url == "es" else None}
+
+
+real_ydl = clippa.ydl
+clippa.ydl = lambda **o: FakeYdl()
+log = io.StringIO()
+with contextlib.redirect_stdout(log):
+    found = clippa.youtube_moments(["@c"])
+assert [m["url"] for m in found] == ["s1", "v1"], found
+assert "YouTube @c/streams: 2 listed, 2 readable, 1 moments" in log.getvalue(), log.getvalue()
+assert "YouTube @c/videos: 4 listed, 3 readable, 1 moments" in log.getvalue(), log.getvalue()
+assert "empty" not in log.getvalue()
+clippa.ydl = lambda **o: type("Blocked", (FakeYdl,), {"extract_info": lambda self, url, download: None})()
+log = io.StringIO()
+with contextlib.redirect_stdout(log):
+    assert clippa.youtube_moments(["@c"]) == []
+assert "YouTube @c/streams: 0 listed, 0 readable, 0 moments (empty, or YouTube blocked it" in log.getvalue(), log.getvalue()
+clippa.ydl = real_ydl
+
 # top_channels: the best channel of each niche in niche order, no repeats, so picks cover different games
 scanned = [{"top": [{"channel_id": "a", "views": 5}, {"channel_id": "b", "views": 7}]},
            {"top": [{"channel_id": "b", "views": 9}, {"channel_id": "a", "views": 4}, {"channel_id": "c", "views": 1}]},
@@ -151,7 +194,7 @@ def tw(path, **p):
             "language": "en"}
     return {"data": [{**clip, "vod_offset": 100, "view_count": 50000, "title": "huge play !cam2"},
                      {**clip, "vod_offset": 130, "view_count": 40000, "title": "same moment"},
-                     {**clip, "vod_offset": 900, "view_count": 30000, "title": "nude"},
+                     {**clip, "vod_offset": 900, "view_count": 70000, "title": "nude", "game_id": "2"},
                      {**clip, "vod_offset": 1200, "view_count": 100, "title": "tiny clip"},
                      {**clip, "vod_offset": 2000, "view_count": 20000, "title": "second minecraft clip"},
                      {**clip, "vod_offset": 2500, "view_count": 99000, "title": "chat clip", "game_id": "3"},
@@ -177,7 +220,10 @@ clippa.pick = lambda m, n, w, at, l: {"keep": True, "start": 28, "end": 50, "des
                                       "hashtags": ["#mc", "fun times"]}
 clippa.upload_youtube = lambda *a: uploads.append(a) or "https://youtube.com/shorts/x"
 clippa.env = lambda k, d=None: {"YT_REFRESH_TOKEN": "r"}.get(k, d)
-clippa.main()
+log = io.StringIO()
+with contextlib.redirect_stdout(log):
+    clippa.main()
+log = log.getvalue()
 seen = json.loads((tmp / "data/seen.json").read_text())
 # one clip per niche, and the right moments: not the Spanish clip (90k views), not the low-view ones
 kept = [s for s in seen if s["keep"]]
@@ -188,6 +234,11 @@ assert [n["views"] for n in json.loads((tmp / "data/scan.json").read_text())["ni
 assert all(s["youtube"].startswith("https") for s in kept) and len(uploads) == 2  # "nude" was never downloaded
 assert uploads[0][2] == "Day 3" and uploads[1][2] == "huge play" and "Credit: Strm er" in uploads[1][3] and uploads[0][4] == ["mc", "funtimes"]
 assert "Day 3" in (tmp / "docs/index.html").read_text()
+# the log explains the run: what was found, by game, and why moments were skipped
+assert "Moments found: 7 on Twitch (English), 2 on YouTube; 7 have at least 5,000 views" in log, log
+assert "Minecraft 3" in log and "Just Chatting 1 (skipped)" in log and "Chess 2" in log, log
+skipped_line = next(l for l in log.splitlines() if l.startswith("Skipped:"))
+assert "1 blocked title" in skipped_line and "1 already clipped" in skipped_line and "1 game limit" in skipped_line, skipped_line
 
 # posting on without a YouTube login stops instead of marking moments done
 clippa.env = lambda k, d=None: d

@@ -7,6 +7,7 @@ Steps: 1. scan this week's top clips of the biggest Twitch categories and rank t
 "most replayed" peaks), hottest niche first, 3. cut each moment, transcribe it, let Claude pick the exact clip and
 write the title using the niche's top clips as inspiration, render a captioned 9:16 video, 4. upload to YouTube Shorts.
 """
+import collections
 import functools
 import json
 import os
@@ -125,7 +126,7 @@ def twitch_moments(tw, users):
     moments = []
     for u in users:
         for c in tw("clips", broadcaster_id=u["id"], started_at=WEEK_AGO, first=20)["data"]:
-            if c["language"] != LANG or c["view_count"] < MIN_CLIP_VIEWS:
+            if c["language"] != LANG:
                 continue
             vod = c["video_id"] and c["vod_offset"] is not None
             start = c["vod_offset"] if vod else 0
@@ -155,8 +156,11 @@ def youtube_moments(handles, half=45):
     with ydl(extract_flat=True, playlistend=3, ignoreerrors=True) as flat, ydl(ignoreerrors=True) as full:
         for h, kind in ((h, kind) for h in handles for kind in ("streams", "videos")):
             tab = flat.extract_info(f"https://www.youtube.com/{h}/{kind}", download=False) or {}
-            for e in tab.get("entries") or []:
-                info = e and full.extract_info(e["url"], download=False)
+            entries = [e for e in tab.get("entries") or [] if e]
+            readable, before = 0, len(moments)
+            for e in entries:
+                info = full.extract_info(e["url"], download=False)
+                readable += bool(info)
                 if not info or info.get("live_status") not in ("was_live", "not_live"):  # skip live and upcoming
                     continue
                 if not (info.get("language") or LANG).startswith(LANG):  # language is often missing: then keep it
@@ -166,6 +170,8 @@ def youtube_moments(handles, half=45):
                                     "views": int(value * (info.get("view_count") or 0)), "channel": info["channel"],
                                     "title": clean_title(info["title"], info["channel"]),
                                     "tags": info.get("tags") or []})
+            print(f"YouTube {h}/{kind}: {len(entries)} listed, {readable} readable, {len(moments) - before} moments"
+                  + ("" if entries else " (empty, or YouTube blocked it: the YTDLP_COOKIES secret may be needed)"))
     return moments
 
 
@@ -425,20 +431,27 @@ def main():
     # no channels listed: clip the most viewed channels from the scan (check they allow clipping)
     users = channels(tw, logins, niches)
     print("Clipping Twitch channels:", ", ".join(u["display_name"] for u in users) or "none")
-    found = twitch_moments(tw, users) + youtube_moments(sources.get("youtube", []))
+    from_twitch, from_youtube = twitch_moments(tw, users), youtube_moments(sources.get("youtube", []))
+    viral = [m for m in from_twitch + from_youtube if m["views"] >= MIN_CLIP_VIEWS]
+    print(f"Moments found: {len(from_twitch)} on Twitch (English), {len(from_youtube)} on YouTube; "
+          f"{len(viral)} have at least {MIN_CLIP_VIEWS:,} views")
     by_id = {n["id"]: n for n in niches}
-    moments = [m for m in rank([m for m in found if m["views"] >= MIN_CLIP_VIEWS], niches)
-               if by_id.get(m["niche"], {}).get("name") not in SKIP_NICHES]
-    done, made, per_niche = list(seen), 0, {}
+    ranked = rank(viral, niches)
+    name = lambda m: by_id.get(m["niche"], {}).get("name", "other")
+    print("Moments by game:", ", ".join(f"{g} {n}" + (" (skipped)" if g in SKIP_NICHES else "")
+                                        for g, n in collections.Counter(name(m) for m in ranked).most_common()) or "none")
+    moments = [m for m in ranked if name(m) not in SKIP_NICHES]
+    done, made, per_niche, skipped = list(seen), 0, {}, {}
     for m in moments:
         if made >= CLIPS_PER_RUN:
             break
-        if seen_before(m, done) or per_niche.get(m["niche"], 0) >= CLIPS_PER_NICHE:
+        reason = ("already clipped" if seen_before(m, done)
+                  else "game limit" if per_niche.get(m["niche"], 0) >= CLIPS_PER_NICHE
+                  else "blocked title" if blocked(m) else None)
+        if reason:
+            skipped[reason] = skipped.get(reason, 0) + 1
             continue
-        if blocked(m):
-            print(f"skipped (blocked word in title): {m['channel']} @ {m['start']:.0f}s")
-            continue
-        print(f"{m['channel']} @ {m['start']:.0f}s, niche {by_id.get(m['niche'], {}).get('name', 'other')}: {m['title'][:60]}")
+        print(f"{m['channel']} @ {m['start']:.0f}s, niche {name(m)}: {m['title'][:60]}")
         try:
             record = make_clip(m, by_id.get(m["niche"]), yt_token)
         except Exception as e:  # one bad stream must not stop the run
@@ -449,6 +462,7 @@ def main():
         per_niche[m["niche"]] = per_niche.get(m["niche"], 0) + record["keep"]
         if not DRY_RUN:
             save(DATA / "seen.json", done)
+    print("Skipped:", ", ".join(f"{n} {why}" for why, n in skipped.items()) or "nothing")
     dashboard.write(load(DATA / "scan.json", {}), load(DATA / "seen.json", []), ROOT / "docs" / "index.html")
     print(f"{made} clip(s) {'rendered (dry run, nothing uploaded)' if DRY_RUN else 'posted'}; see out/")
 
