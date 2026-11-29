@@ -96,5 +96,5 @@ passes, uploads are private only, so start with YouTube.
 ## Channel art
 
 `brand/profile.png` (800 x 800, shown as a circle) and `brand/banner.png` (2560 x 1440, the important part sits in
-the centre 1546 x 423 that every device shows). Neither has any text. In YouTube Studio: Customization → Branding →
+the centre 1546 x 423 that every device shows). The profile picture has a thumbs-up badge, the banner the tagline "All the hype. None of the hours." (set in Inter; the name is on neither). The tagline sits inside the safe area, so it is never cropped. In YouTube Studio: Customization → Branding →
 upload them. `brand/*.svg` are the editable sources.
