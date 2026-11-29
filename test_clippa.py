@@ -1,4 +1,6 @@
 """Self-check for the offline parts of clippa: python test_clippa.py (needs ffmpeg; no keys, no network)."""
+import contextlib
+import io
 import json
 import re
 import subprocess
@@ -48,14 +50,51 @@ assert clippa.clean_title("NO WAY!!! wow! it works", "x") == "NO WAY!!! wow! it 
 # usable: skipped categories drop out of the niche list that channels are picked from
 assert [n["name"] for n in clippa.usable([{"name": "Just Chatting"}, {"name": "Chess"}])] == ["Chess"]
 
-# channels: listed logins win; otherwise the top channel of each usable niche, never one from a skipped niche
-asked = []
-fake_tw = lambda path, **p: asked.append(p) or {"data": []}
+# channels: the listed streamers plus the best channel of each usable niche, no repeats, none from a skipped niche
+asked, listed = [], []
+
+
+def fake_tw(path, **p):
+    asked.append(p)
+    return {"data": [{"id": i} for i in (listed if "login" in p else p["id"])]}
+
+
 two = [{"name": "Just Chatting", "top": [{"channel_id": "chat", "views": 9}]},
        {"name": "Chess", "top": [{"channel_id": "knight", "views": 1}]}]
-clippa.channels(fake_tw, ["a"], two)
-clippa.channels(fake_tw, [], two)
+listed[:] = ["big"]
+assert [u["id"] for u in clippa.channels(fake_tw, ["a"], two)] == ["big", "knight"]
 assert asked == [{"login": ["a"]}, {"id": ["knight"]}], asked
+asked.clear()
+listed[:] = ["knight"]  # the listed streamer is already the niche's best: no second lookup, no repeat
+assert [u["id"] for u in clippa.channels(fake_tw, ["a"], two)] == ["knight"] and asked == [{"login": ["a"]}], asked
+asked.clear()
+assert [u["id"] for u in clippa.channels(fake_tw, [], two)] == ["knight"] and asked == [{"id": ["knight"]}], asked
+
+# produce: one clip per game first, then more per game if still short of the target; a failed moment does not count
+real_make, real_run, real_per = clippa.make_clip, clippa.CLIPS_PER_RUN, clippa.CLIPS_PER_NICHE
+mom = lambda game, n: {"niche": game, "url": f"{game}{n}", "start": 0, "end": 20, "title": "a fine title", "channel": "c"}
+games = {g: {"name": g} for g in "abc"}
+
+
+def run(ms, target, failing=()):
+    def fake_make(m, niche, token):
+        if m["url"] in failing:
+            raise RuntimeError("download failed")
+        return {"url": m["url"], "start": m["start"], "keep": True}
+    clippa.make_clip, clippa.CLIPS_PER_RUN, clippa.CLIPS_PER_NICHE = fake_make, target, 1
+    done = []
+    with contextlib.redirect_stdout(io.StringIO()):
+        made, skipped = clippa.produce(ms, games, done, None)
+    return made, [r["url"] for r in done], skipped
+
+
+assert run([mom("a", 1), mom("a", 2), mom("b", 1), mom("b", 2), mom("c", 1), mom("c", 2)], 3) == (3, ["a1", "b1", "c1"], {})
+assert run([mom("a", i) for i in range(1, 6)], 3) == (3, ["a1", "a2", "a3"], {}), "one game only: filled up to the target"
+assert run([mom("a", 1), mom("b", 1), mom("b", 2), mom("b", 3)], 3) == (3, ["a1", "b1", "b2"], {})
+assert run([mom("a", 1), mom("a", 2), mom("b", 1), mom("c", 1)], 2) == (2, ["a1", "b1"], {}), "target 2 stops at 2"
+assert run([mom("a", 1), mom("a", 2), mom("b", 1), mom("c", 1)], 3, failing={"a1"}) == (3, ["a2", "b1", "c1"], {})
+assert run([mom("a", 1)], 3) == (1, ["a1"], {}), "fewer moments than the target: fewer clips, no error"
+clippa.make_clip, clippa.CLIPS_PER_RUN, clippa.CLIPS_PER_NICHE = real_make, real_run, real_per
 
 # clamp: model boundaries forced into the file and into 15-60 s
 assert clippa.clamp(-5, 200, 120) == (0, 60)
@@ -107,8 +146,6 @@ clippa.env, clippa.ask_claude = real_env, real_ask
 
 # youtube_moments with a fake yt-dlp: streams and videos both read; live, upcoming, unreadable and non-English
 # ones skipped; the log says what was listed and read, so a blocked channel is visible
-import contextlib
-import io
 infos = {"s1": "was_live", "v1": "not_live", "l1": "is_live", "u1": "is_upcoming", "es": "not_live"}
 
 
@@ -225,20 +262,22 @@ with contextlib.redirect_stdout(log):
     clippa.main()
 log = log.getvalue()
 seen = json.loads((tmp / "data/seen.json").read_text())
-# one clip per niche, and the right moments: not the Spanish clip (90k views), not the low-view ones
+# one clip per game first, then filled up to 3; the right moments: not the Spanish clip (90k views), not the low-view ones
 kept = [s for s in seen if s["keep"]]
-assert [(s["url"], s["start"]) for s in kept] == [("y", 10), ("https://www.twitch.tv/videos/v1", 100)], seen
+v1 = "https://www.twitch.tv/videos/v1"
+assert [(s["url"], s["start"]) for s in kept] == [("y", 10), (v1, 100), (v1, 2000)], seen
 # the title Claude wrote had a blocked word: not uploaded, and remembered so it is not tried again
 assert [s["title"] for s in seen if not s["keep"]] == ["BIKINI clutch"], seen
 assert [n["views"] for n in json.loads((tmp / "data/scan.json").read_text())["niches"]] == [400, 300, 200, 100], "English only"
-assert all(s["youtube"].startswith("https") for s in kept) and len(uploads) == 2  # "nude" was never downloaded
+assert all(s["youtube"].startswith("https") for s in kept) and len(uploads) == 3  # "nude" was never downloaded
 assert uploads[0][2] == "Day 3" and uploads[1][2] == "huge play" and "Credit: Strm er" in uploads[1][3] and uploads[0][4] == ["mc", "funtimes"]
+assert uploads[2][2] == "second minecraft clip", "the third clip fills the target: a second Minecraft clip"
 assert "Day 3" in (tmp / "docs/index.html").read_text()
 # the log explains the run: what was found, by game, and why moments were skipped
 assert "Moments found: 7 on Twitch (English), 2 on YouTube; 7 have at least 5,000 views" in log, log
 assert "Minecraft 3" in log and "Just Chatting 1 (skipped)" in log and "Chess 2" in log, log
 skipped_line = next(l for l in log.splitlines() if l.startswith("Skipped:"))
-assert "1 blocked title" in skipped_line and "1 already clipped" in skipped_line and "1 game limit" in skipped_line, skipped_line
+assert "1 blocked title" in skipped_line and "1 already clipped" in skipped_line and "game limit" not in skipped_line, skipped_line
 
 # posting on without a YouTube login stops instead of marking moments done
 clippa.env = lambda k, d=None: d

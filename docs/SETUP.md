@@ -34,12 +34,16 @@ accurate). Add a key later to upgrade that step.
 - **`sources.json`:** the channels clips are cut from. `"twitch"` takes channel logins and `"youtube"` takes
   @handles (`"@IShowSpeed"`). It starts with big English streamers: ishowspeed, kaicenat, xqc, ludwig, ninja and
   caseoh_ on Twitch, and @IShowSpeed on YouTube (YouTube downloads need the `YTDLP_COOKIES` secret, see below).
-  Edit the lists freely. Leave `"twitch"` empty and the bot picks 5 channels instead: the most viewed channel of each
-  top niche in that week's scan, English only (the run log prints which). Either way it only cuts clips with at least
-  5,000 views, at most one clip per niche per run, so a run is not three clips of the same game. Just Chatting is
-  skipped (mostly suggestive streams that get Shorts age-restricted). Titles with sexual words, strong swearing or
-  slurs are skipped, chat commands like `!cam2` are removed from titles, and a junk title such as "111" or "lol"
-  becomes "<channel> <game> moment". Check that the channels allow clipping.
+  On top of your list the bot adds the most viewed channel of each of the top niches from that week's scan (English
+  only; `TOP_CHANNELS`, default 5), so a run has the big streamers and also other games, even when the big streamers
+  all play the same one. Leave `"twitch"` empty to use only those.
+- **3 clips a day:** the workflow runs once a day (14:17 UTC) and posts up to `CLIPS_PER_RUN=3` clips. It first takes
+  at most one clip per game (`CLIPS_PER_NICHE`, default 1) and, if that is short of 3, a second clip from the same
+  game. Only moments with at least 5,000 views count, so on a very quiet day it can post fewer than 3; the run log
+  says why. Just Chatting is skipped (mostly suggestive streams that get Shorts age-restricted). Titles with sexual
+  words, strong swearing or slurs are skipped, chat commands like `!cam2` are removed from titles, and a junk title
+  such as "111" or "lol" becomes "<channel> <game> moment". Three uploads use about 4,800 of YouTube's 10,000 daily
+  quota units. Check that the channels allow clipping.
 - **YouTube downloads:** `yt-dlp`, no key. YouTube often blocks cloud machines with "Sign in to confirm you're not a
   bot". Fix: in a private browser window sign in with a spare Google account, export youtube.com cookies with a
   "cookies.txt" extension, and paste the whole file into the secret `YTDLP_COOKIES`.

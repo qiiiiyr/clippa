@@ -117,8 +117,12 @@ def top_channels(niches, n=TOP_CHANNELS):
 
 
 def channels(tw, logins, niches):
-    """The Twitch channels to clip: the ones listed in sources.json, else the best channel of each usable niche."""
-    return tw("users", login=logins)["data"] if logins else tw("users", id=top_channels(usable(niches)))["data"]
+    """The Twitch channels to clip: the ones listed in sources.json plus the best channel of each usable niche, so a
+    run has the big streamers and also other games (the big streamers can all be playing the same one)."""
+    users = tw("users", login=logins)["data"] if logins else []
+    have = {u["id"] for u in users}
+    extra = [i for i in top_channels(usable(niches)) if i not in have]
+    return users + ([u for u in tw("users", id=extra)["data"] if u["id"] not in have] if extra else [])
 
 
 def twitch_moments(tw, users):
@@ -413,6 +417,43 @@ def make_clip(m, niche, yt_token):
     return record
 
 
+def game_name(m, by_id):
+    return by_id.get(m["niche"], {}).get("name", "other")
+
+
+def produce(moments, by_id, done, yt_token):
+    """Make clips from the ranked moments until CLIPS_PER_RUN. First pass: at most CLIPS_PER_NICHE per game, so a run
+    is not one game. If that is still short of the target, a second pass allows more per game."""
+    made, per_niche, skipped, tried = 0, {}, {}, set()
+    for cap in sorted({CLIPS_PER_NICHE, CLIPS_PER_RUN}):
+        for i, m in enumerate(moments):
+            if made >= CLIPS_PER_RUN:
+                break
+            if i in tried:
+                continue
+            reason = ("already clipped" if seen_before(m, done)
+                      else "game limit" if per_niche.get(m["niche"], 0) >= cap
+                      else "blocked title" if blocked(m) else None)
+            if reason == "game limit" and cap < CLIPS_PER_RUN:
+                continue  # may still be used in the second pass
+            tried.add(i)
+            if reason:
+                skipped[reason] = skipped.get(reason, 0) + 1
+                continue
+            print(f"{m['channel']} @ {m['start']:.0f}s, niche {game_name(m, by_id)}: {m['title'][:60]}")
+            try:
+                record = make_clip(m, by_id.get(m["niche"]), yt_token)
+            except Exception as e:  # one bad stream must not stop the run
+                print(f"  failed: {e}")
+                continue
+            done.append(record)
+            made += record["keep"]
+            per_niche[m["niche"]] = per_niche.get(m["niche"], 0) + record["keep"]
+            if not DRY_RUN:
+                save(DATA / "seen.json", done)
+    return made, skipped
+
+
 def main():
     DATA.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
@@ -427,9 +468,7 @@ def main():
     save(DATA / "scan.json", {"date": f"{datetime.now(timezone.utc):%Y-%m-%d}", "niches": niches})
     print("Most viewed niches:", ", ".join(f"{n['name']} ({n['views']:,})" for n in niches[:5]))
 
-    logins = sources.get("twitch", [])
-    # no channels listed: clip the most viewed channels from the scan (check they allow clipping)
-    users = channels(tw, logins, niches)
+    users = channels(tw, sources.get("twitch", []), niches)
     print("Clipping Twitch channels:", ", ".join(u["display_name"] for u in users) or "none")
     from_twitch, from_youtube = twitch_moments(tw, users), youtube_moments(sources.get("youtube", []))
     viral = [m for m in from_twitch + from_youtube if m["views"] >= MIN_CLIP_VIEWS]
@@ -437,31 +476,10 @@ def main():
           f"{len(viral)} have at least {MIN_CLIP_VIEWS:,} views")
     by_id = {n["id"]: n for n in niches}
     ranked = rank(viral, niches)
-    name = lambda m: by_id.get(m["niche"], {}).get("name", "other")
     print("Moments by game:", ", ".join(f"{g} {n}" + (" (skipped)" if g in SKIP_NICHES else "")
-                                        for g, n in collections.Counter(name(m) for m in ranked).most_common()) or "none")
-    moments = [m for m in ranked if name(m) not in SKIP_NICHES]
-    done, made, per_niche, skipped = list(seen), 0, {}, {}
-    for m in moments:
-        if made >= CLIPS_PER_RUN:
-            break
-        reason = ("already clipped" if seen_before(m, done)
-                  else "game limit" if per_niche.get(m["niche"], 0) >= CLIPS_PER_NICHE
-                  else "blocked title" if blocked(m) else None)
-        if reason:
-            skipped[reason] = skipped.get(reason, 0) + 1
-            continue
-        print(f"{m['channel']} @ {m['start']:.0f}s, niche {name(m)}: {m['title'][:60]}")
-        try:
-            record = make_clip(m, by_id.get(m["niche"]), yt_token)
-        except Exception as e:  # one bad stream must not stop the run
-            print(f"  failed: {e}")
-            continue
-        done.append(record)
-        made += record["keep"]
-        per_niche[m["niche"]] = per_niche.get(m["niche"], 0) + record["keep"]
-        if not DRY_RUN:
-            save(DATA / "seen.json", done)
+                                        for g, n in collections.Counter(game_name(m, by_id) for m in ranked).most_common())
+          or "none")
+    made, skipped = produce([m for m in ranked if game_name(m, by_id) not in SKIP_NICHES], by_id, list(seen), yt_token)
     print("Skipped:", ", ".join(f"{n} {why}" for why, n in skipped.items()) or "nothing")
     dashboard.write(load(DATA / "scan.json", {}), load(DATA / "seen.json", []), ROOT / "docs" / "index.html")
     print(f"{made} clip(s) {'rendered (dry run, nothing uploaded)' if DRY_RUN else 'posted'}; see out/")
