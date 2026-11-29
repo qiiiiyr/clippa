@@ -258,11 +258,18 @@ PICK_SCHEMA = {"type": "object", "additionalProperties": False,
                               "hashtags": {"type": "array", "items": {"type": "string"}}}}
 
 
+def good_title(title):
+    """Viewers sometimes clip with a title like "111", "lol" or an emoji: that is not worth posting."""
+    return sum(c.isalpha() for c in title) >= 6
+
+
 def free_pick(m, niche, marked_at):
-    """No Claude key: keep the moment viewers marked, the source's own title, and the niche as hashtag."""
-    tag = "".join(c for c in (niche or {}).get("name", "") if c.isalnum())
-    return {"keep": True, "start": marked_at, "end": marked_at + m["end"] - m["start"], "title": m["title"],
-            "description": "", "hashtags": [t for t in (tag, "shorts") if t]}
+    """No Claude key: keep the moment viewers marked, the source's own title (or a plain one when it is junk), and
+    the niche as hashtag."""
+    name = (niche or {}).get("name", "")
+    title = m["title"] if good_title(m["title"]) else f"{m['channel']} {name or 'stream'} moment"
+    return {"keep": True, "start": marked_at, "end": marked_at + m["end"] - m["start"], "title": title,
+            "description": "", "hashtags": [t for t in ("".join(c for c in name if c.isalnum()), "shorts") if t]}
 
 
 def ask_claude(m, niche, words, marked_at, length):

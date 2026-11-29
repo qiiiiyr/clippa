@@ -1,4 +1,5 @@
 """Self-check for the offline parts of clippa: python test_clippa.py (needs ffmpeg; no keys, no network)."""
+import json
 import re
 import subprocess
 import tempfile
@@ -88,9 +89,9 @@ assert "No scan yet" in dashboard.build({}, [])
 
 # pick: no key, the free pick; a key, Claude's; a key but Claude fails, the free pick (never zero clips because of Claude)
 real_env, real_ask = clippa.env, clippa.ask_claude
-asked = {"start": 100, "end": 120, "title": "wow"}
+asked = {"start": 100, "end": 120, "title": "that was crazy", "channel": "Clix"}
 clippa.env = lambda k, d=None: None
-assert clippa.pick(asked, None, [], 30, 90)["title"] == "wow"
+assert clippa.pick(asked, None, [], 30, 90)["title"] == "that was crazy"
 clippa.env = lambda k, d=None: "key" if k == "ANTHROPIC_API_KEY" else None
 clippa.ask_claude = lambda *a: {"title": "from claude"}
 assert clippa.pick(asked, None, [], 30, 90)["title"] == "from claude"
@@ -101,7 +102,7 @@ def broken_claude(*a):
 
 
 clippa.ask_claude = broken_claude
-assert clippa.pick(asked, None, [], 30, 90)["title"] == "wow"
+assert clippa.pick(asked, None, [], 30, 90)["title"] == "that was crazy"
 clippa.env, clippa.ask_claude = real_env, real_ask
 
 # top_channels: the best channel of each niche in niche order, no repeats, so picks cover different games
@@ -112,8 +113,21 @@ assert clippa.top_channels(scanned, n=3) == ["b", "a", "d"]
 assert clippa.top_channels(scanned, n=1) == ["b"]
 
 # free_pick: no Claude key keeps the marked moment, source title and a niche hashtag
-fp = clippa.free_pick({"start": 100, "end": 120, "title": "wow"}, {"name": "Grand Theft Auto V"}, 30)
-assert fp == {"keep": True, "start": 30, "end": 50, "title": "wow", "description": "", "hashtags": ["GrandTheftAutoV", "shorts"]}
+fp = clippa.free_pick({"start": 100, "end": 120, "title": "THE DUMBEST WAY TO DIE", "channel": "Tmin"},
+                      {"name": "Grand Theft Auto V"}, 30)
+assert fp == {"keep": True, "start": 30, "end": 50, "title": "THE DUMBEST WAY TO DIE", "description": "",
+              "hashtags": ["GrandTheftAutoV", "shorts"]}
+# junk titles ("111", "lol", emoji only) become a plain one; a niche is optional
+for junk in ["111", "lol", "🤣🤣", "GG"]:
+    assert clippa.free_pick({"start": 1, "end": 2, "title": junk, "channel": "Clix"}, {"name": "Fortnite"}, 0)["title"] \
+        == "Clix Fortnite moment", junk
+assert clippa.free_pick({"start": 1, "end": 2, "title": "111", "channel": "Clix"}, None, 0)["title"] == "Clix stream moment"
+assert clippa.good_title("the state of warrior") and not clippa.good_title("no way")
+
+# sources.json: a typo here would crash the daily run, so it is checked
+sources = json.loads((Path(clippa.__file__).resolve().parent / "sources.json").read_text())
+assert all(isinstance(sources[k], list) and all(isinstance(x, str) for x in sources[k]) for k in ("twitch", "youtube"))
+assert all(h.startswith("@") for h in sources["youtube"]), "YouTube sources are @handles"
 
 # whole run with every service faked: hottest niche first, a re-clipped moment skipped, each post recorded once
 import json, shutil, tempfile
