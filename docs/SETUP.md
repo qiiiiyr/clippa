@@ -31,13 +31,15 @@ accurate). Add a key later to upgrade that step.
 - **Twitch:** <https://dev.twitch.tv/console> → Register Your Application (category "Application Integration",
   redirect `http://localhost`) → copy the Client ID and a new Client Secret into `TWITCH_CLIENT_ID` and
   `TWITCH_CLIENT_SECRET`. Needed for every run: the niche scan reads the top 100 clips of the week in each of the 20 biggest Twitch categories.
-- **`sources.json`:** the channels clips are cut from: `"twitch"` takes channel logins (`"xqc"`), `"youtube"` takes
-  @handles (`"@somechannel"`). Leave `"twitch"` empty and the bot picks 5 channels: the most viewed channel of each of the top niches in that
-  week's scan, English only (the run log prints which). It only cuts clips with at least 5,000 views, and at most
-  one clip per niche per run, so a run is not three clips of the same game. Just Chatting is skipped (mostly
-  suggestive streams that get Shorts age-restricted). Titles with sexual words, strong swearing or slurs are skipped,
-  and chat commands like `!cam2` are removed from titles. Check that they allow clipping. The bot cuts the moments viewers clipped on Twitch and the "most replayed" parts of
-  YouTube streams and videos (the last 3 of each per channel), hottest niche from the scan first.
+- **`sources.json`:** the channels clips are cut from. `"twitch"` takes channel logins and `"youtube"` takes
+  @handles (`"@IShowSpeed"`). It starts with big English streamers: ishowspeed, kaicenat, xqc, ludwig, ninja and
+  caseoh_ on Twitch, and @IShowSpeed on YouTube (YouTube downloads need the `YTDLP_COOKIES` secret, see below).
+  Edit the lists freely. Leave `"twitch"` empty and the bot picks 5 channels instead: the most viewed channel of each
+  top niche in that week's scan, English only (the run log prints which). Either way it only cuts clips with at least
+  5,000 views, at most one clip per niche per run, so a run is not three clips of the same game. Just Chatting is
+  skipped (mostly suggestive streams that get Shorts age-restricted). Titles with sexual words, strong swearing or
+  slurs are skipped, chat commands like `!cam2` are removed from titles, and a junk title such as "111" or "lol"
+  becomes "<channel> <game> moment". Check that the channels allow clipping.
 - **YouTube downloads:** `yt-dlp`, no key. YouTube often blocks cloud machines with "Sign in to confirm you're not a
   bot". Fix: in a private browser window sign in with a spare Google account, export youtube.com cookies with a
   "cookies.txt" extension, and paste the whole file into the secret `YTDLP_COOKIES`.
@@ -90,3 +92,9 @@ passes, uploads are private only, so start with YouTube.
 | `0 clip(s)` | No new moments: add channels to `sources.json`, or their VODs are subscriber-only. |
 | `invalid_grant` (YouTube) | Refresh token expired. Publish the app, then redo the token. |
 | Claude `429` or spend limit | Raise the limit in the Anthropic console or lower `CLIP_EFFORT`. |
+
+## Channel art
+
+`brand/profile.png` (800 x 800, shown as a circle) and `brand/banner.png` (2560 x 1440, the important part sits in
+the centre 1546 x 423 that every device shows). Neither has any text. In YouTube Studio: Customization → Branding →
+upload them. `brand/*.svg` are the editable sources.

@@ -1,5 +1,14 @@
 {
-  "_note": "Only channels that allow clipping. twitch: channel logins. youtube: @handles. Clips are cut from their streams, hottest niche first. Leave twitch empty to clip the 3 most viewed channels from the weekly scan.",
-  "twitch": [],
-  "youtube": []
+  "_note": "Only channels that allow clipping. twitch: channel logins. youtube: @handles (needs the YTDLP_COOKIES secret on GitHub). Leave twitch empty to clip the most viewed channel of each top niche from the weekly scan instead.",
+  "twitch": [
+    "ishowspeed",
+    "kaicenat",
+    "xqc",
+    "ludwig",
+    "ninja",
+    "caseoh_"
+  ],
+  "youtube": [
+    "@IShowSpeed"
+  ]
 }
