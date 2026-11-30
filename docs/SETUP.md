@@ -11,7 +11,7 @@ secrets**), never into a chat or a screenshot.
 | 1. AI keys (optional) | better cuts and titles, faster captions | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` |
 | 2. Sources | niche scan and where clips are cut from | `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, optional `YTDLP_COOKIES` |
 | 3. YouTube (Shorts) | upload | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` |
-| 4. GitHub settings and tests | switch it on | variables `POSTING`, `PRIVACY` |
+| 4. GitHub settings and tests | go live | variables `PRIVACY` (delete it to post publicly), `POSTING=off` (pause) |
 
 ## 1. AI keys (optional: skip for the free version)
 
@@ -82,8 +82,9 @@ passes, uploads are private only, so start with YouTube.
    shows the most viewed niches; `data/scan.json` (committed by the run) has the full ranking and each niche's top
    clips. Download the **clips** artifact: one `.mp4` and `.json` per clip. Check captions, crop and the first 3 seconds.
 5. **First real post:** set the variable `PRIVACY=private`, run **clip** with dry run unticked, check the uploads.
-6. **Go live:** remove `PRIVACY` (or set `public`) and set the variable `POSTING=on`. The daily run then posts. Delete
-   `POSTING` or set it to `off` to pause. `data/seen.json` remembers clipped moments so nothing is posted twice.
+6. **Go live:** the daily run posts up to 3 clips by itself. While the variable `PRIVACY=private` exists they go up
+   as private videos; delete `PRIVACY` (or set it to `public`) to post publicly. Set the variable `POSTING=off` to
+   pause the daily run. `data/seen.json` remembers clipped moments so nothing is posted twice.
 
 7. **Dashboard (optional):** every run rewrites `docs/index.html` (niche ranking, latest clips, counts). To see it online:
    Settings → Pages → Deploy from a branch → `main` / `/docs`.
