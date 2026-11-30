@@ -6,9 +6,9 @@ main{max-width:720px;margin:0 auto;padding:32px 16px 64px}h1{margin-top:0}a{colo
 <p>Clippa is a personal automation tool. It cuts short clips from public Twitch and YouTube streams and uploads them
 to its owner's own YouTube channel. It has no other users and no sign-up.</p>
 <h2>What Google data it uses</h2>
-<p>With the owner's permission, Clippa uses the YouTube Data API scope <code>youtube.upload</code> only to upload
-videos to the owner's own channel. It does not read, store or share any other Google account data, and it does not
-access anyone else's account.</p>
+<p>With the owner's permission, Clippa uses the YouTube Data API scope <code>youtube</code> only to upload
+videos to the owner's own channel and to change the visibility of those videos (for example from private to public).
+It does not read, store or share any other Google account data, and it does not access anyone else's account.</p>
 <h2>How data is stored</h2>
 <p>The OAuth credentials are kept as encrypted GitHub Actions secrets in the owner's repository and are used only when
 the upload job runs. Clippa keeps a list of clips it has posted (title, source link, date, video link) in the same
