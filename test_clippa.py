@@ -185,6 +185,53 @@ with contextlib.redirect_stdout(log):
 assert "YouTube @c/streams: 0 listed, 0 readable, 0 moments (empty, or YouTube blocked it" in log.getvalue(), log.getvalue()
 clippa.ydl = real_ydl
 
+# publish: only the bot's own clips, only private ones, settings sent back unchanged except visibility
+import publish
+assert publish.video_ids([{"youtube": "https://youtube.com/shorts/AAA"}, {"keep": False}, {"youtube": "failed: boom"},
+                          {"youtube": "https://youtube.com/shorts/BBB"}]) == ["AAA", "BBB"]
+assert publish.public_status({"privacyStatus": "private", "uploadStatus": "processed", "madeForKids": False,
+                              "selfDeclaredMadeForKids": False, "embeddable": True, "license": "youtube",
+                              "publicStatsViewable": True, "publishAt": "2027-01-01T00:00:00Z"}) == {
+    "privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True, "license": "youtube",
+    "publicStatsViewable": True}
+
+
+class FakeYouTube:
+    def __init__(self, statuses, denied=False):
+        self.statuses, self.denied, self.puts = statuses, denied, []
+
+    def _reply(self, payload, ok=True):
+        r = type("R", (), {})()
+        r.ok, r.status_code, r.url, r.text, r.json = ok, 200 if ok else 403, "https://x/videos?id=1", "insufficient", lambda: payload
+        return r
+
+    def get(self, url, params, headers, timeout):
+        return self._reply({"items": [{"id": i, "status": {"privacyStatus": self.statuses[i], "embeddable": True}}
+                                      for i in params["id"].split(",") if i in self.statuses]})
+
+    def put(self, url, params, headers, timeout, json):
+        if self.denied:
+            return self._reply({}, ok=False)
+        self.puts.append(json)
+        return self._reply({})
+
+
+real_requests, real_token, real_load = publish.requests, clippa.youtube_token, clippa.load
+clippa.youtube_token = lambda: "tok"
+clippa.load = lambda path, default: [{"youtube": "https://youtube.com/shorts/" + i} for i in ("P1", "P2", "PUB", "GONE")]
+fake = publish.requests = FakeYouTube({"P1": "private", "P2": "private", "PUB": "public"})
+with contextlib.redirect_stdout(io.StringIO()) as shown:
+    publish.main()
+assert [p["id"] for p in fake.puts] == ["P1", "P2"] and all(p["status"]["privacyStatus"] == "public" for p in fake.puts), fake.puts
+assert "left as it is (public)" in shown.getvalue() and "3 of 4 posted clips found" in shown.getvalue(), shown.getvalue()
+publish.requests = FakeYouTube({"P1": "private"}, denied=True)
+try:
+    publish.main()
+    raise AssertionError("a 403 should stop with the explanation")
+except SystemExit as e:
+    assert "may upload but not change videos" in str(e)
+publish.requests, clippa.youtube_token, clippa.load = real_requests, real_token, real_load
+
 # top_channels: the best channel of each niche in niche order, no repeats, so picks cover different games
 scanned = [{"top": [{"channel_id": "a", "views": 5}, {"channel_id": "b", "views": 7}]},
            {"top": [{"channel_id": "b", "views": 9}, {"channel_id": "a", "views": 4}, {"channel_id": "c", "views": 1}]},

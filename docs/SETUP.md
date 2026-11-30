@@ -61,7 +61,8 @@ accurate). Add a key later to upgrade that step.
    expires every 7 days). Credentials → OAuth client ID → Web application, redirect URI
    `https://developers.google.com/oauthplayground`. Save `YT_CLIENT_ID`, `YT_CLIENT_SECRET`.
 4. <https://developers.google.com/oauthplayground> → gear → "Use your own OAuth credentials" → scopes
-   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly`
+   `https://www.googleapis.com/auth/youtube` (it covers uploading and changing a video's visibility, which the
+   **publish** workflow needs)
    → authorize with the clips channel → exchange the code → copy the **refresh token** into `YT_REFRESH_TOKEN`.
 5. New API projects may be forced to private until YouTube audits them: <https://support.google.com/youtube/contact/yt_api_form>.
 6. Quota: 10,000 units a day and each upload costs about 1,600, so keep `CLIPS_PER_RUN` at 6 or less. Without
@@ -82,7 +83,9 @@ passes, uploads are private only, so start with YouTube.
    shows the most viewed niches; `data/scan.json` (committed by the run) has the full ranking and each niche's top
    clips. Download the **clips** artifact: one `.mp4` and `.json` per clip. Check captions, crop and the first 3 seconds.
 5. **First real post:** set the variable `PRIVACY=private`, run **clip** with dry run unticked, check the uploads.
-6. **Go live:** the daily run posts up to 3 clips by itself. While the variable `PRIVACY=private` exists they go up
+6. **Publish private clips:** Actions → **publish** → Run workflow. It makes every clip the bot posted as private public
+   (needs the `youtube` scope above; with an upload-only login it stops and says so).
+7. **Go live:** the daily run posts up to 3 clips by itself. While the variable `PRIVACY=private` exists they go up
    as private videos; delete `PRIVACY` (or set it to `public`) to post publicly. Set the variable `POSTING=off` to
    pause the daily run. `data/seen.json` remembers clipped moments so nothing is posted twice.
 
