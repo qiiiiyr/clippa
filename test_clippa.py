@@ -23,11 +23,13 @@ assert [round(p) for p, _ in clippa.peaks(heat)] == [105, 505]
 niches = [{"id": "1", "name": "Minecraft"}, {"id": "2", "name": "Chess"}]
 moments = [{"title": "random", "views": 9e9}, {"title": "x", "game_id": "2", "views": 5},
            {"title": "MINECRAFT hardcore", "views": 1}]
-assert [m.get("niche") for m in clippa.rank(moments, niches)] == ["1", "2", None]
+# no game (YouTube, or a game outside the top 20) goes first, however few views; then the hottest niche first
+assert [m.get("niche") for m in clippa.rank(moments, niches)] == [None, "1", "2"]
+assert [m["views"] for m in clippa.rank([{"title": "a", "views": 5}, {"title": "b", "views": 9e6}], niches)] == [9e6, 5]
 # whole words only, tags count too: "Start" is not the niche "Art", a "chess" tag is the niche "Chess"
 art = [{"id": "3", "name": "Art"}, {"id": "2", "name": "Chess"}]
 assert [m["niche"] for m in clippa.rank([{"title": "Start of the week", "views": 1},
-                                         {"title": "Day 3", "tags": ["chess"], "views": 1}], art)] == ["2", None]
+                                         {"title": "Day 3", "tags": ["chess"], "views": 1}], art)] == [None, "2"]
 
 # seen_before: same stream within 90 s counts as the same moment
 seen = [{"url": "a", "start": 100}]
@@ -232,6 +234,37 @@ except SystemExit as e:
     assert "may upload but not change videos" in str(e)
 publish.requests, clippa.youtube_token, clippa.load = real_requests, real_token, real_load
 
+# spoken_language: only when Whisper is fairly sure
+info = lambda lang, prob: type("Info", (), {"language": lang, "language_probability": prob})()
+assert clippa.spoken_language(info("pt", 0.93)) == "pt" and clippa.spoken_language(info("en", 0.7)) == "en"
+assert clippa.spoken_language(info("pt", 0.69)) is None, "not sure: keep the clip"
+
+# make_clip: a clip spoken in another language is skipped and remembered; an unsure language goes on to the pick
+real_steps = clippa.download, clippa.duration, clippa.transcribe, clippa.pick
+
+
+class Reached(Exception):
+    pass
+
+
+def reached_pick(*a):
+    raise Reached()
+
+
+clippa.download, clippa.duration, clippa.pick = lambda m, work: (work / "src.mp4", 30), lambda p: 60.0, reached_pick
+spoken_moment = {"url": "u", "start": 5, "end": 25, "title": "Q ISSO ELISA", "channel": "totaamc"}
+clippa.transcribe = lambda src, work: ([], "pt")
+skipped_clip = clippa.make_clip(spoken_moment, {"name": "IRL"}, None)
+assert skipped_clip["keep"] is False and skipped_clip["url"] == "u" and skipped_clip["niche"] == "IRL", skipped_clip
+for heard in ("en", None):
+    clippa.transcribe = lambda src, work, heard=heard: ([], heard)
+    try:
+        clippa.make_clip(spoken_moment, None, None)
+        raise AssertionError(f"language {heard}: should have gone on to the pick")
+    except Reached:
+        pass
+clippa.download, clippa.duration, clippa.transcribe, clippa.pick = real_steps
+
 # top_channels: the best channel of each niche in niche order, no repeats, so picks cover different games
 scanned = [{"top": [{"channel_id": "a", "views": 5}, {"channel_id": "b", "views": 7}]},
            {"top": [{"channel_id": "b", "views": 9}, {"channel_id": "a", "views": 4}, {"channel_id": "c", "views": 1}]},
@@ -298,7 +331,7 @@ clippa.youtube_moments = lambda h: [{"url": "y", "start": 10, "end": 100, "views
                                      "title": "Day 3", "tags": ["chess"]},
                                     {"url": "y2", "start": 10, "end": 100, "views": 7, "channel": "Y",
                                      "title": "Day 4", "tags": []}]  # no niche: only the views floor stops it
-clippa.transcribe = lambda src, work: [{"word": "hey", "start": 31, "end": 31.4}]
+clippa.transcribe = lambda src, work: ([{"word": "hey", "start": 31, "end": 31.4}], "en")
 clippa.pick = lambda m, n, w, at, l: {"keep": True, "start": 28, "end": 50, "description": "d",
                                       "title": "BIKINI clutch" if m["title"] == "clutch" else m["title"],
                                       "hashtags": ["#mc", "fun times"]}

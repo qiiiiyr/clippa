@@ -180,13 +180,14 @@ def youtube_moments(handles, half=45):
 
 
 def rank(moments, niches):
-    """Tag each moment with its niche and order: most viewed niche first, then the moment's own views."""
+    """Tag each moment with its niche and order: moments with no game first (YouTube videos, or a game outside the
+    scanned top 20: the popular streamers' own videos), then the most viewed niche first, each by the moment's views."""
     order = {n["id"]: i for i, n in enumerate(niches)}
     for m in moments:
         text = " ".join([m["title"], *m.get("tags", [])])
         m["niche"] = m.get("game_id") if m.get("game_id") in order else next(
             (n["id"] for n in niches if re.search(rf"\b{re.escape(n['name'])}\b", text, re.I)), None)
-    return sorted(moments, key=lambda m: (order.get(m["niche"], len(order)), -m["views"]))
+    return sorted(moments, key=lambda m: (order.get(m["niche"], -1), -m["views"]))
 
 
 # titles that get Shorts age-restricted, limited or struck; matched as whole words, any case
@@ -241,13 +242,20 @@ def whisper():
     return WhisperModel("base", compute_type="int8")
 
 
+def spoken_language(info):
+    """The language Whisper heard, or None when it is not sure (little speech, music): then the clip is kept."""
+    return info.language if info.language_probability >= 0.7 else None
+
+
 def transcribe_local(src):
-    """Free captions: open-source Whisper on the runner's CPU, used when there is no OPENAI_API_KEY."""
-    segments, _ = whisper().transcribe(str(src), word_timestamps=True)
-    return [{"word": w.word, "start": w.start, "end": w.end} for seg in segments for w in seg.words]
+    """Free captions: open-source Whisper on the runner's CPU, used when there is no OPENAI_API_KEY.
+    Returns the words and the language spoken."""
+    segments, info = whisper().transcribe(str(src), word_timestamps=True)
+    return [{"word": w.word, "start": w.start, "end": w.end} for seg in segments for w in seg.words], spoken_language(info)
 
 
 def transcribe(src, work):
+    """(words, language spoken or None). The OpenAI path does not report the language in a comparable form."""
     if not env("OPENAI_API_KEY"):
         return transcribe_local(src)
     mp3 = work / "audio.mp3"
@@ -258,7 +266,7 @@ def transcribe(src, work):
                              headers={"Authorization": "Bearer " + env("OPENAI_API_KEY", "")},
                              data={"model": env("WHISPER_MODEL") or "whisper-1", "response_format": "verbose_json",
                                    "timestamp_granularities[]": "word"}))
-    return r.json().get("words") or []
+    return r.json().get("words") or [], None
 
 
 PICK_SCHEMA = {"type": "object", "additionalProperties": False,
@@ -396,10 +404,14 @@ def make_clip(m, niche, yt_token):
         work = Path(tmp)
         src, marked_at = download(m, work)
         length = duration(src) or marked_at + m["end"] - m["start"] + PAD  # unknown: the section we asked for
-        words = transcribe(src, work)
+        record = {"url": m["url"], "start": m["start"], "niche": (niche or {}).get("name"), "keep": False,
+                  "title": m["title"], "date": f"{datetime.now(timezone.utc):%Y-%m-%d}"}
+        words, spoken = transcribe(src, work)
+        if spoken and spoken != LANG:  # Twitch's language tag is the streamer's setting and can be wrong
+            print(f"  skipped: the clip is spoken in '{spoken}', not '{LANG}'")
+            return record
         p = pick(m, niche, words, marked_at, length)
-        record = {"url": m["url"], "start": m["start"], "niche": (niche or {}).get("name"), "keep": p["keep"],
-                  "title": p["title"], "date": f"{datetime.now(timezone.utc):%Y-%m-%d}"}
+        record.update(keep=p["keep"], title=p["title"])
         if not p["keep"] or blocked(p):  # Claude's own title is checked too
             print(f"  skipped: {p['title']}")
             record["keep"] = False
