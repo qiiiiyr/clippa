@@ -37,6 +37,10 @@ accurate). Add a key later to upgrade that step.
   On top of your list the bot adds the most viewed channel of each of the top niches from that week's scan (English
   only; `TOP_CHANNELS`, default 5), so a run has the big streamers and also other games, even when the big streamers
   all play the same one. Leave `"twitch"` empty to use only those.
+- **Order and language:** moments with no game attached (every YouTube video, and Twitch clips of a game outside
+  the scan's top 20) come first, so iShowSpeed's videos get a clip a day. The bot also listens: if the clip is spoken
+  in another language than `CLIP_LANGUAGE` (Twitch's language tag is the streamer's own setting and can be wrong), it
+  is skipped and remembered. When the caption model is not sure what it heard (little speech, music) the clip is kept.
 - **3 clips a day:** the workflow runs once a day (14:17 UTC) and posts up to `CLIPS_PER_RUN=3` clips. It first takes
   at most one clip per game (`CLIPS_PER_NICHE`, default 1) and, if that is short of 3, a second clip from the same
   game. Only moments with at least 5,000 views count, so on a very quiet day it can post fewer than 3; the run log
