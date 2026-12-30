@@ -1,887 +1,955 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "niches": [
   {
    "id": "509658",
    "name": "Just Chatting",
-   "clips_scanned": 24,
-   "views": 903392,
+   "clips_scanned": 28,
+   "views": 900268,
    "top": [
     {
      "title": "I mustache you a question",
-     "views": 271527,
+     "views": 278386,
      "channel": "tastyteacups",
      "channel_id": "1543616005"
     },
     {
-     "title": "Un Real",
-     "views": 87044,
-     "channel": "deenthegreattwitch",
-     "channel_id": "1227367113"
-    },
-    {
-     "title": "indie game dev copies KSP",
-     "views": 69779,
-     "channel": "xQc",
-     "channel_id": "71092938"
-    },
-    {
      "title": "DEGLOVED",
-     "views": 63471,
+     "views": 70193,
      "channel": "xQc",
      "channel_id": "71092938"
     },
     {
      "title": "old snowman",
-     "views": 60330,
+     "views": 62133,
      "channel": "tastyteacups",
      "channel_id": "1543616005"
     },
     {
-     "title": "less spit",
-     "views": 39554,
-     "channel": "summit1g",
-     "channel_id": "26490481"
+     "title": "you guys wana see my eyeball?",
+     "views": 55132,
+     "channel": "tastyteacups",
+     "channel_id": "1543616005"
     },
     {
      "title": "Rob walks into a bar and immediately regrets it",
-     "views": 37403,
+     "views": 46879,
      "channel": "robcdee",
      "channel_id": "169185650"
     },
     {
-     "title": "Let's act like each other",
-     "views": 27142,
-     "channel": "wardrobewinter",
-     "channel_id": "1302240199"
+     "title": "less spit",
+     "views": 45928,
+     "channel": "summit1g",
+     "channel_id": "26490481"
     },
     {
-     "title": "you guys wana see my eyeball?",
-     "views": 24018,
-     "channel": "tastyteacups",
-     "channel_id": "1543616005"
+     "title": "oops",
+     "views": 31160,
+     "channel": "Deansocool",
+     "channel_id": "25677980"
     },
     {
-     "title": "LMFAO LACY X CLIX",
-     "views": 21922,
-     "channel": "Lacy",
-     "channel_id": "494543675"
+     "title": "RON TYPED WHATT???",
+     "views": 30051,
+     "channel": "stableronaldo",
+     "channel_id": "246450563"
+    },
+    {
+     "title": "Olive on cam",
+     "views": 22434,
+     "channel": "fizzleslay",
+     "channel_id": "1621511063"
+    },
+    {
+     "title": "YouGoodMud ?",
+     "views": 21366,
+     "channel": "stableronaldo",
+     "channel_id": "246450563"
     }
    ]
   },
   {
    "id": "1702520304",
    "name": "Path of Exile 2",
-   "clips_scanned": 68,
-   "views": 429324,
+   "clips_scanned": 64,
+   "views": 361667,
    "top": [
     {
      "title": "Steel look at your castle",
-     "views": 120686,
+     "views": 123574,
      "channel": "Steelmage",
      "channel_id": "57317154"
     },
     {
-     "title": "God gamer encounters the Beast",
-     "views": 37292,
-     "channel": "Quin69",
-     "channel_id": "56649026"
-    },
-    {
-     "title": "rip4",
-     "views": 36991,
-     "channel": "Quin69",
-     "channel_id": "56649026"
-    },
-    {
-     "title": "rip5",
-     "views": 25571,
-     "channel": "Quin69",
-     "channel_id": "56649026"
-    },
-    {
      "title": "2.37 temporalis 1st try",
-     "views": 25493,
+     "views": 30097,
      "channel": "fubgun",
      "channel_id": "27446144"
     },
     {
+     "title": "rip5",
+     "views": 29461,
+     "channel": "Quin69",
+     "channel_id": "56649026"
+    },
+    {
      "title": "Dr.doom",
-     "views": 23902,
+     "views": 25328,
      "channel": "Quin69",
      "channel_id": "56649026"
     },
     {
      "title": "temple shadow nerfed",
-     "views": 15530,
+     "views": 15923,
      "channel": "RsFearless",
      "channel_id": "56512431"
     },
     {
+     "title": "Fubgun Explain Build",
+     "views": 13855,
+     "channel": "fubgun",
+     "channel_id": "27446144"
+    },
+    {
      "title": "Steel Nuke",
-     "views": 10272,
+     "views": 10626,
      "channel": "Steelmage",
      "channel_id": "57317154"
     },
     {
      "title": "CAPTAIN LANCE 1v6",
-     "views": 6479,
+     "views": 8520,
      "channel": "CuteDog_",
      "channel_id": "110276214"
     },
     {
-     "title": "Fubgun Explain Build",
-     "views": 6459,
-     "channel": "fubgun",
-     "channel_id": "27446144"
+     "title": "Evil Pathfinder Run cohhPog",
+     "views": 5868,
+     "channel": "CohhCarnage",
+     "channel_id": "26610234"
+    },
+    {
+     "title": "Ziz got nuked",
+     "views": 5159,
+     "channel": "Zizaran",
+     "channel_id": "36483360"
     }
    ]
   },
   {
    "id": "1867279146",
    "name": "Grand Theft Auto VI",
-   "clips_scanned": 57,
-   "views": 261415,
+   "clips_scanned": 64,
+   "views": 190465,
    "top": [
     {
-     "title": "ONLY 6 TIMES?",
-     "views": 85406,
-     "channel": "fanfan",
-     "channel_id": "596031520"
-    },
-    {
-     "title": "Lucia and Jason do everything together",
-     "views": 12262,
-     "channel": "Sweet_Anita",
-     "channel_id": "217377982"
-    },
-    {
      "title": "Outfit xmas check",
-     "views": 7691,
+     "views": 13817,
      "channel": "salomelons",
      "channel_id": "797169966"
     },
     {
+     "title": "How to get the best sex scene in GTA 6",
+     "views": 11260,
+     "channel": "theBroG",
+     "channel_id": "474192339"
+    },
+    {
      "title": "Massive jiggle physics",
-     "views": 7097,
+     "views": 9226,
      "channel": "Aryssa614",
      "channel_id": "158439553"
     },
     {
-     "title": "everyone has guns",
-     "views": 6976,
-     "channel": "Samwitch",
-     "channel_id": "189152381"
-    },
-    {
      "title": "That was interesting",
-     "views": 6960,
+     "views": 8915,
      "channel": "ohnePixel",
      "channel_id": "43683025"
     },
     {
-     "title": "Papa Audacity down",
-     "views": 6901,
-     "channel": "Acie",
-     "channel_id": "184336761"
+     "title": "joe bart gta6 party reaction 2",
+     "views": 7826,
+     "channel": "Joe_Bartolozzi",
+     "channel_id": "563908141"
     },
     {
-     "title": "dih",
-     "views": 6194,
-     "channel": "Diabloh",
-     "channel_id": "199080672"
+     "title": "Your normal GTA jank nothing to see here",
+     "views": 7272,
+     "channel": "pokelawls",
+     "channel_id": "12943173"
     },
     {
-     "title": "faceplant",
-     "views": 5370,
-     "channel": "nyanners",
-     "channel_id": "82350088"
+     "title": "Sexy time.....turtle sexy time.",
+     "views": 5498,
+     "channel": "itsstephlee",
+     "channel_id": "515513353"
     },
     {
-     "title": "How to get the best sex scene in GTA 6",
-     "views": 5173,
-     "channel": "theBroG",
-     "channel_id": "474192339"
-    }
-   ]
-  },
-  {
-   "id": "509672",
-   "name": "IRL",
-   "clips_scanned": 26,
-   "views": 190659,
-   "top": [
-    {
-     "title": "I think my dog is broken",
-     "views": 25018,
-     "channel": "lildedjanet",
-     "channel_id": "684967322"
+     "title": "asafdasfa",
+     "views": 5040,
+     "channel": "ohnePixel",
+     "channel_id": "43683025"
     },
     {
-     "title": "💛",
-     "views": 19213,
-     "channel": "emarrbb",
-     "channel_id": "958488182"
+     "title": "Crazy Talk claims another victim",
+     "views": 4930,
+     "channel": "PatStaresAt",
+     "channel_id": "67450965"
     },
     {
-     "title": "chiiil",
-     "views": 16743,
-     "channel": "ceaservibes",
-     "channel_id": "1565600881"
-    },
-    {
-     "title": "Oh my gosh, they finally Kiss",
-     "views": 12964,
-     "channel": "richyidk",
-     "channel_id": "1099756023"
-    },
-    {
-     "title": "fahhh",
-     "views": 12623,
-     "channel": "therealbigwinnn",
-     "channel_id": "610743760"
-    },
-    {
-     "title": "DAVIS TACKLED THE GRINCH",
-     "views": 11853,
-     "channel": "Fanum",
-     "channel_id": "139251406"
-    },
-    {
-     "title": "RICHYYY",
-     "views": 9189,
-     "channel": "richyidk",
-     "channel_id": "1099756023"
-    },
-    {
-     "title": "twerk xD",
-     "views": 8481,
-     "channel": "emarrbb",
-     "channel_id": "958488182"
-    },
-    {
-     "title": "Guys, he left me. He's so fragile.",
-     "views": 8270,
-     "channel": "lildedjanet",
-     "channel_id": "684967322"
-    },
-    {
-     "title": "⬛️",
-     "views": 6905,
-     "channel": "emarrbb",
-     "channel_id": "958488182"
-    }
-   ]
-  },
-  {
-   "id": "21779",
-   "name": "League of Legends",
-   "clips_scanned": 34,
-   "views": 136485,
-   "top": [
-    {
-     "title": "im a tank",
-     "views": 73755,
-     "channel": "tastyteacups",
-     "channel_id": "1543616005"
-    },
-    {
-     "title": "ok man, whatever.",
-     "views": 7453,
-     "channel": "Dantes",
-     "channel_id": "466139555"
-    },
-    {
-     "title": "broke them ankles",
-     "views": 7290,
-     "channel": "lol_nemesis",
-     "channel_id": "86131599"
-    },
-    {
-     "title": "i hAvE mIKaELs",
-     "views": 4048,
-     "channel": "Spear_Shot",
-     "channel_id": "149393615"
-    },
-    {
-     "title": "Insane Ahri outplay",
-     "views": 3608,
-     "channel": "Caedrel",
-     "channel_id": "92038375"
-    },
-    {
-     "title": "🔴 THE RETURN OF THE KING DAY 18 🔴 !newvideo",
-     "views": 2430,
-     "channel": "Rekkles",
-     "channel_id": "35739604"
-    },
-    {
-     "title": "asdadad",
-     "views": 2169,
-     "channel": "Doublelift",
-     "channel_id": "40017619"
-    },
-    {
-     "title": "Qiyana Champ",
-     "views": 2143,
-     "channel": "Caedrel",
-     "channel_id": "92038375"
-    },
-    {
-     "title": "Neme try to give christmas presents to CAedrel",
-     "views": 2136,
-     "channel": "lol_nemesis",
-     "channel_id": "86131599"
-    },
-    {
-     "title": "WATTTTTTTTTTTTTT",
-     "views": 2120,
-     "channel": "Caedrel",
-     "channel_id": "92038375"
+     "title": "this GTA 6 moment is insane 😭",
+     "views": 4490,
+     "channel": "salmmus",
+     "channel_id": "499652341"
     }
    ]
   },
   {
    "id": "33214",
    "name": "Fortnite",
-   "clips_scanned": 60,
-   "views": 134806,
+   "clips_scanned": 62,
+   "views": 147269,
    "top": [
     {
      "title": "new trio",
-     "views": 8439,
-     "channel": "Clix",
-     "channel_id": "233300375"
-    },
-    {
-     "title": "W new camera angle",
-     "views": 8401,
-     "channel": "alibaba_rcm",
-     "channel_id": "267645108"
-    },
-    {
-     "title": "shxrm settings",
-     "views": 6863,
-     "channel": "shxrkfnbr",
-     "channel_id": "897844835"
-    },
-    {
-     "title": "scream 😱",
-     "views": 5644,
-     "channel": "HappyHappyGal",
-     "channel_id": "660840731"
-    },
-    {
-     "title": ".",
-     "views": 4930,
-     "channel": "MrSavage",
-     "channel_id": "198182340"
-    },
-    {
-     "title": "bruda what",
-     "views": 4402,
+     "views": 9930,
      "channel": "Clix",
      "channel_id": "233300375"
     },
     {
      "title": "N??",
-     "views": 4190,
+     "views": 7253,
      "channel": "coldfv",
      "channel_id": "712328078"
     },
     {
+     "title": ".",
+     "views": 6775,
+     "channel": "MrSavage",
+     "channel_id": "198182340"
+    },
+    {
+     "title": "bruda what",
+     "views": 6208,
+     "channel": "Clix",
+     "channel_id": "233300375"
+    },
+    {
      "title": "PJs",
-     "views": 4085,
+     "views": 5082,
      "channel": "Sommerset",
      "channel_id": "277945156"
     },
     {
+     "title": "x",
+     "views": 4777,
+     "channel": "NickEh30",
+     "channel_id": "44424631"
+    },
+    {
      "title": "🎅",
-     "views": 3800,
+     "views": 4263,
      "channel": "Peterbot",
      "channel_id": "574141428"
     },
     {
-     "title": "x",
-     "views": 3088,
+     "title": "rion clip",
+     "views": 3785,
      "channel": "NickEh30",
      "channel_id": "44424631"
-    }
-   ]
-  },
-  {
-   "id": "516575",
-   "name": "VALORANT",
-   "clips_scanned": 34,
-   "views": 115888,
-   "top": [
-    {
-     "title": "Cloud、Meiyのサンタコスに脳を焼かれ思考停止する。(s0mにも見られていた模様)",
-     "views": 28902,
-     "channel": "cloudey",
-     "channel_id": "1131102483"
     },
     {
-     "title": "shot",
-     "views": 16228,
-     "channel": "TenZ",
-     "channel_id": "70225218"
+     "title": "dance flop ?¿",
+     "views": 3697,
+     "channel": "HappyHappyGal",
+     "channel_id": "660840731"
     },
     {
-     "title": "EZ 3 piece",
-     "views": 4764,
-     "channel": "Valkyrae",
-     "channel_id": "79615025"
-    },
-    {
-     "title": "a 6k on christmas",
-     "views": 4675,
-     "channel": "tarik",
-     "channel_id": "36340781"
-    },
-    {
-     "title": "x",
-     "views": 4640,
-     "channel": "TenZ",
-     "channel_id": "70225218"
-    },
-    {
-     "title": "TenZ 9k end game",
-     "views": 4482,
-     "channel": "TenZ",
-     "channel_id": "70225218"
-    },
-    {
-     "title": "4k",
-     "views": 4140,
-     "channel": "florescent",
-     "channel_id": "401436670"
-    },
-    {
-     "title": "RETURN OF THE KING! EUW RANKED VAL IMMORTAL!!!!",
-     "views": 3951,
-     "channel": "YukioVT_",
-     "channel_id": "986752832"
-    },
-    {
-     "title": "w laiys",
-     "views": 3844,
-     "channel": "Kyedae",
-     "channel_id": "445529741"
-    },
-    {
-     "title": "ez 100 gifted",
-     "views": 3778,
-     "channel": "Laiys",
-     "channel_id": "186668019"
+     "title": "clix cold rapid trio chem",
+     "views": 3471,
+     "channel": "Clix",
+     "channel_id": "233300375"
     }
    ]
   },
   {
    "id": "491931",
    "name": "Escape from Tarkov",
-   "clips_scanned": 43,
-   "views": 114830,
+   "clips_scanned": 46,
+   "views": 143997,
    "top": [
     {
      "title": "S2 Mods",
-     "views": 17114,
+     "views": 18713,
      "channel": "LVNDMARK",
      "channel_id": "427632467"
     },
     {
      "title": "Thatll happen",
-     "views": 10471,
+     "views": 16594,
      "channel": "TheBurntPeanut",
      "channel_id": "472066926"
     },
     {
      "title": "Me when shroud 1taps me",
-     "views": 6505,
+     "views": 10397,
      "channel": "shroud",
      "channel_id": "37402112"
     },
     {
      "title": "SEASON 2 PERKS",
-     "views": 6336,
+     "views": 6974,
      "channel": "Alle",
      "channel_id": "280197012"
     },
     {
      "title": "wtf was this voice line",
-     "views": 6034,
+     "views": 6591,
      "channel": "LVNDMARK",
      "channel_id": "427632467"
     },
     {
      "title": "ALLE LABS STREAMER ITEM",
-     "views": 5517,
+     "views": 5828,
      "channel": "Alle",
      "channel_id": "280197012"
     },
     {
      "title": "Season 2 modifiers",
-     "views": 5035,
+     "views": 5689,
      "channel": "Pestily",
      "channel_id": "106013742"
     },
     {
      "title": "Season 2 buffs and debuffs",
-     "views": 4228,
+     "views": 4930,
      "channel": "SheefGG",
      "channel_id": "133896185"
     },
     {
      "title": "u wot",
-     "views": 3773,
+     "views": 4519,
      "channel": "BattlestateGames",
      "channel_id": "233334675"
     },
     {
      "title": "Season modifiers",
-     "views": 3249,
+     "views": 3873,
      "channel": "Trey24k",
      "channel_id": "119522206"
     }
    ]
   },
   {
-   "id": "27471",
-   "name": "Minecraft",
-   "clips_scanned": 51,
-   "views": 110351,
+   "id": "743",
+   "name": "Chess",
+   "clips_scanned": 82,
+   "views": 122480,
    "top": [
     {
-     "title": "PvP with my eyes closed",
-     "views": 8793,
-     "channel": "DrDonutttttt",
-     "channel_id": "250290747"
+     "title": "hikaru blundermura",
+     "views": 34642,
+     "channel": "Jynxzi",
+     "channel_id": "411377640"
     },
     {
-     "title": "Triple Kill",
-     "views": 6737,
-     "channel": "MugmV2",
-     "channel_id": "613249190"
+     "title": "oops",
+     "views": 10309,
+     "channel": "Jynxzi",
+     "channel_id": "411377640"
     },
     {
-     "title": "Betray",
-     "views": 5261,
-     "channel": "TheobaldTheBird",
-     "channel_id": "416329841"
+     "title": "Mate in one",
+     "views": 9872,
+     "channel": "Jynxzi",
+     "channel_id": "411377640"
     },
     {
-     "title": "GOLD GEM GLITCH",
-     "views": 3664,
-     "channel": "MugmV2",
-     "channel_id": "613249190"
+     "title": "Jynxzi high elo play",
+     "views": 5952,
+     "channel": "Jynxzi",
+     "channel_id": "411377640"
     },
     {
-     "title": "Clownpierce Crashout",
-     "views": 3521,
-     "channel": "ClownPierce",
-     "channel_id": "574254875"
+     "title": "junko",
+     "views": 5911,
+     "channel": "Jynxzi",
+     "channel_id": "411377640"
     },
     {
-     "title": "прикинь я проиграл",
-     "views": 3424,
-     "channel": "Swight",
-     "channel_id": "795060794"
+     "title": "W title😭",
+     "views": 4266,
+     "channel": "Jynxzi",
+     "channel_id": "411377640"
     },
     {
-     "title": "Bye Bye Boogey",
-     "views": 3296,
-     "channel": "GeminiTay",
-     "channel_id": "49334169"
+     "title": "bro was less scared to play against big Magnus",
+     "views": 4236,
+     "channel": "Witty_Alien",
+     "channel_id": "825018385"
     },
     {
-     "title": "imagine getting doxxed couldnt be me :3",
-     "views": 3048,
-     "channel": "SSundeeGames",
-     "channel_id": "44045232"
+     "title": "???",
+     "views": 3691,
+     "channel": "Jynxzi",
+     "channel_id": "411377640"
     },
     {
-     "title": "EPAX DEAD",
-     "views": 3013,
-     "channel": "Epaxial",
-     "channel_id": "436054178"
+     "title": "Penis acid",
+     "views": 3477,
+     "channel": "Jynxzi",
+     "channel_id": "411377640"
     },
     {
-     "title": "Gooner meaning",
-     "views": 2960,
-     "channel": "yklaurx",
-     "channel_id": "1289222079"
+     "title": "junko you are ignorant sack of shit❤️",
+     "views": 2529,
+     "channel": "Jynxzi",
+     "channel_id": "411377640"
+    }
+   ]
+  },
+  {
+   "id": "21779",
+   "name": "League of Legends",
+   "clips_scanned": 28,
+   "views": 122008,
+   "top": [
+    {
+     "title": "im a tank",
+     "views": 74825,
+     "channel": "tastyteacups",
+     "channel_id": "1543616005"
+    },
+    {
+     "title": "Insane Ahri outplay",
+     "views": 4272,
+     "channel": "Caedrel",
+     "channel_id": "92038375"
+    },
+    {
+     "title": "Cooking",
+     "views": 3863,
+     "channel": "Thebausffs",
+     "channel_id": "93869876"
+    },
+    {
+     "title": "Neme try to give christmas presents to CAedrel",
+     "views": 3148,
+     "channel": "lol_nemesis",
+     "channel_id": "86131599"
+    },
+    {
+     "title": "asdadad",
+     "views": 2661,
+     "channel": "Doublelift",
+     "channel_id": "40017619"
+    },
+    {
+     "title": "WATTTTTTTTTTTTTT",
+     "views": 2401,
+     "channel": "Caedrel",
+     "channel_id": "92038375"
+    },
+    {
+     "title": "SCRUBNOOB TERRORIZING VIPER",
+     "views": 2188,
+     "channel": "Viper",
+     "channel_id": "56399221"
+    },
+    {
+     "title": "akshan wallhack",
+     "views": 2105,
+     "channel": "Phantasm__",
+     "channel_id": "168492696"
+    },
+    {
+     "title": "W TOR",
+     "views": 2045,
+     "channel": "NattyNattLoL",
+     "channel_id": "254947119"
+    },
+    {
+     "title": "agurin complete mental boom",
+     "views": 1915,
+     "channel": "Sheiden",
+     "channel_id": "478290210"
     }
    ]
   },
   {
    "id": "18122",
    "name": "World of Warcraft",
-   "clips_scanned": 76,
-   "views": 109379,
+   "clips_scanned": 77,
+   "views": 108738,
    "top": [
     {
-     "title": "fantasy game human",
-     "views": 5567,
-     "channel": "simonizeshow",
-     "channel_id": "134249978"
-    },
-    {
-     "title": "Runescape BiS?",
-     "views": 5453,
-     "channel": "ahmpy",
-     "channel_id": "23289647"
-    },
-    {
      "title": "shittuh",
-     "views": 4020,
+     "views": 8170,
      "channel": "Payo",
      "channel_id": "59624901"
     },
     {
-     "title": "DMT nerf is not for streamers",
-     "views": 3732,
+     "title": "RIP UNC",
+     "views": 5731,
      "channel": "Pikabooirl",
      "channel_id": "27992608"
     },
     {
-     "title": "Sonya Darkhallow reset",
-     "views": 3322,
-     "channel": "Omnikevfka",
-     "channel_id": "38057303"
+     "title": "\"He camped me",
+     "views": 4391,
+     "channel": "venruki",
+     "channel_id": "21302211"
     },
     {
      "title": "Cat fell",
-     "views": 3214,
+     "views": 3823,
      "channel": "Ducksauce",
      "channel_id": "31606651"
     },
     {
-     "title": "RIP UNC",
-     "views": 3110,
+     "title": "Gandalf the white",
+     "views": 3247,
+     "channel": "Payo",
+     "channel_id": "59624901"
+    },
+    {
+     "title": "My lights are flickering.. noo..",
+     "views": 3199,
      "channel": "Pikabooirl",
      "channel_id": "27992608"
     },
     {
-     "title": "Lex the magnificent",
-     "views": 2960,
-     "channel": "Ahlaundoh",
-     "channel_id": "32093909"
+     "title": "vei's new gold farm method",
+     "views": 3019,
+     "channel": "sodapoppin",
+     "channel_id": "26301881"
     },
     {
-     "title": "Council",
-     "views": 2757,
+     "title": "ignoreimpa",
+     "views": 2958,
      "channel": "Xaryu",
      "channel_id": "32085830"
     },
     {
-     "title": "\"He camped me",
-     "views": 2754,
-     "channel": "venruki",
-     "channel_id": "21302211"
+     "title": "He went breathless",
+     "views": 2518,
+     "channel": "Payo",
+     "channel_id": "59624901"
+    },
+    {
+     "title": "ez",
+     "views": 2285,
+     "channel": "KungenTV",
+     "channel_id": "30383713"
     }
    ]
   },
   {
-   "id": "743",
-   "name": "Chess",
-   "clips_scanned": 80,
-   "views": 97773,
+   "id": "27471",
+   "name": "Minecraft",
+   "clips_scanned": 41,
+   "views": 88043,
    "top": [
     {
-     "title": "hikaru blundermura",
-     "views": 20216,
-     "channel": "Jynxzi",
-     "channel_id": "411377640"
+     "title": "PvP with my eyes closed",
+     "views": 11783,
+     "channel": "DrDonutttttt",
+     "channel_id": "250290747"
     },
     {
-     "title": "jynxzi cooks at chess",
-     "views": 8072,
-     "channel": "Jynxzi",
-     "channel_id": "411377640"
+     "title": "Gooner meaning",
+     "views": 4950,
+     "channel": "yklaurx",
+     "channel_id": "1289222079"
     },
     {
-     "title": "oops",
-     "views": 6898,
-     "channel": "Jynxzi",
-     "channel_id": "411377640"
+     "title": "GOLD GEM GLITCH",
+     "views": 4666,
+     "channel": "MugmV2",
+     "channel_id": "613249190"
     },
     {
-     "title": "Mate in one",
-     "views": 6422,
-     "channel": "Jynxzi",
-     "channel_id": "411377640"
+     "title": "EPAX DEAD",
+     "views": 4218,
+     "channel": "Epaxial",
+     "channel_id": "436054178"
     },
     {
-     "title": "This is actually insane",
-     "views": 5916,
-     "channel": "GMHikaru",
-     "channel_id": "103268673"
+     "title": "imagine getting doxxed couldnt be me :3",
+     "views": 3688,
+     "channel": "SSundeeGames",
+     "channel_id": "44045232"
     },
     {
-     "title": "junko",
-     "views": 3165,
-     "channel": "Jynxzi",
-     "channel_id": "411377640"
+     "title": ".",
+     "views": 3392,
+     "channel": "jude_low",
+     "channel_id": "195902242"
     },
     {
-     "title": "Geek waited hours to say one joke",
-     "views": 2401,
-     "channel": "Jynxzi",
-     "channel_id": "411377640"
+     "title": "I just have no pullers",
+     "views": 3052,
+     "channel": "DrDonutttttt",
+     "channel_id": "250290747"
     },
     {
-     "title": "W title😭",
-     "views": 2292,
-     "channel": "Jynxzi",
-     "channel_id": "411377640"
+     "title": "goodbye",
+     "views": 2463,
+     "channel": "MugmV2",
+     "channel_id": "613249190"
     },
     {
-     "title": "junko you are ignorant sack of shit❤️",
-     "views": 2282,
-     "channel": "Jynxzi",
-     "channel_id": "411377640"
+     "title": "BANG BABY EPAX DOWN",
+     "views": 2440,
+     "channel": "flowtives",
+     "channel_id": "1017108797"
     },
     {
-     "title": "Jynxzi high elo play",
-     "views": 2260,
-     "channel": "Jynxzi",
-     "channel_id": "411377640"
+     "title": "Girl.. You're Getting Proposed To",
+     "views": 2137,
+     "channel": "Legundo",
+     "channel_id": "46327303"
+    }
+   ]
+  },
+  {
+   "id": "509672",
+   "name": "IRL",
+   "clips_scanned": 12,
+   "views": 87080,
+   "top": [
+    {
+     "title": "DAVIS TACKLED THE GRINCH",
+     "views": 17208,
+     "channel": "Fanum",
+     "channel_id": "139251406"
+    },
+    {
+     "title": "Guys, he left me. He's so fragile.",
+     "views": 16156,
+     "channel": "lildedjanet",
+     "channel_id": "684967322"
+    },
+    {
+     "title": "speed finds a spider dog",
+     "views": 14762,
+     "channel": "IShowSpeed",
+     "channel_id": "220476955"
+    },
+    {
+     "title": "guy cries to speed and speed makes fun of him for hor his funny antics",
+     "views": 9095,
+     "channel": "IShowSpeed",
+     "channel_id": "220476955"
+    },
+    {
+     "title": "GTA VI party in a nutshell",
+     "views": 4464,
+     "channel": "Chloeyummyyy",
+     "channel_id": "1025532777"
+    },
+    {
+     "title": "lmaoooo",
+     "views": 4409,
+     "channel": "Duke",
+     "channel_id": "117583640"
+    },
+    {
+     "title": "robe",
+     "views": 4258,
+     "channel": "indialovewestbrooks",
+     "channel_id": "1290016492"
+    },
+    {
+     "title": "bus almost hit tyongeee",
+     "views": 3966,
+     "channel": "tyongeee",
+     "channel_id": "432065909"
+    },
+    {
+     "title": "downnn",
+     "views": 3927,
+     "channel": "ceaservibes",
+     "channel_id": "1565600881"
+    },
+    {
+     "title": "broke a teeth o7",
+     "views": 3311,
+     "channel": "RelicKris",
+     "channel_id": "25688139"
+    }
+   ]
+  },
+  {
+   "id": "516575",
+   "name": "VALORANT",
+   "clips_scanned": 27,
+   "views": 80522,
+   "top": [
+    {
+     "title": "Cloud、Meiyのサンタコスに脳を焼かれ思考停止する。(s0mにも見られていた模様)",
+     "views": 32261,
+     "channel": "cloudey",
+     "channel_id": "1131102483"
+    },
+    {
+     "title": "a 6k on christmas",
+     "views": 6282,
+     "channel": "tarik",
+     "channel_id": "36340781"
+    },
+    {
+     "title": "4k",
+     "views": 5878,
+     "channel": "florescent",
+     "channel_id": "401436670"
+    },
+    {
+     "title": "avg cane clip",
+     "views": 4051,
+     "channel": "canezerraa",
+     "channel_id": "1257065137"
+    },
+    {
+     "title": "🟢 BACK ON VALORANT 🟢 GOING UNDERCOVER AND GETTING COACHED IN VALORANT 🟢",
+     "views": 3209,
+     "channel": "mooda",
+     "channel_id": "567928581"
+    },
+    {
+     "title": "rae and abe diss battle",
+     "views": 2873,
+     "channel": "Valkyrae",
+     "channel_id": "79615025"
+    },
+    {
+     "title": "ace",
+     "views": 2865,
+     "channel": "LFToxy_val",
+     "channel_id": "116673961"
+    },
+    {
+     "title": "clean 3k",
+     "views": 2149,
+     "channel": "solada",
+     "channel_id": "1409820604"
+    },
+    {
+     "title": "sheesh",
+     "views": 1794,
+     "channel": "canezerraa",
+     "channel_id": "1257065137"
+    },
+    {
+     "title": "BANGGGGGGGGGGGGGGG",
+     "views": 1594,
+     "channel": "canezerraa",
+     "channel_id": "1257065137"
     }
    ]
   },
   {
    "id": "1753787976",
    "name": "ROB RUN",
-   "clips_scanned": 38,
-   "views": 59766,
+   "clips_scanned": 42,
+   "views": 65497,
    "top": [
     {
-     "title": "going deep",
-     "views": 9625,
-     "channel": "Tfue",
-     "channel_id": "60056333"
-    },
-    {
      "title": "insta dead? what",
-     "views": 3866,
+     "views": 8169,
      "channel": "Tfue",
      "channel_id": "60056333"
     },
     {
      "title": "uhm",
-     "views": 3746,
+     "views": 5833,
      "channel": "Symfuhny",
      "channel_id": "31688366"
     },
     {
      "title": "nade buying a plot (pure unc)",
-     "views": 3354,
+     "views": 4349,
      "channel": "Nadeshot",
      "channel_id": "21130533"
     },
     {
-     "title": "lol",
-     "views": 3121,
-     "channel": "summit1g",
-     "channel_id": "26490481"
-    },
-    {
-     "title": "raiding teammate",
-     "views": 2514,
-     "channel": "Richy",
-     "channel_id": "129875183"
-    },
-    {
-     "title": "HAHAHA",
-     "views": 1904,
+     "title": "casual lambo win",
+     "views": 3989,
      "channel": "Tfue",
      "channel_id": "60056333"
     },
     {
-     "title": "SumCheckMate",
-     "views": 1829,
-     "channel": "summit1g",
-     "channel_id": "26490481"
+     "title": "its me its me its me",
+     "views": 2828,
+     "channel": "Lifestomper",
+     "channel_id": "51766805"
+    },
+    {
+     "title": "His ID",
+     "views": 2362,
+     "channel": "Tfue",
+     "channel_id": "60056333"
+    },
+    {
+     "title": "nade sells his gun",
+     "views": 2158,
+     "channel": "Nadeshot",
+     "channel_id": "21130533"
     },
     {
      "title": "LMAO",
-     "views": 1738,
+     "views": 2126,
      "channel": "Dezignful",
      "channel_id": "431470138"
     },
     {
-     "title": "rip glocky",
-     "views": 1660,
-     "channel": "Nadeshot",
-     "channel_id": "21130533"
+     "title": "how many",
+     "views": 1930,
+     "channel": "Symfuhny",
+     "channel_id": "31688366"
+    },
+    {
+     "title": "lol",
+     "views": 1847,
+     "channel": "D0NREACTS",
+     "channel_id": "551275400"
     }
    ]
   },
   {
    "id": "32399",
    "name": "Counter-Strike",
-   "clips_scanned": 14,
-   "views": 47693,
+   "clips_scanned": 12,
+   "views": 43285,
    "top": [
     {
      "title": "Fuslie lost CS rank??!!",
-     "views": 11170,
+     "views": 12497,
      "channel": "fuslie",
      "channel_id": "83402203"
     },
     {
      "title": "A aggression",
-     "views": 8457,
+     "views": 10061,
      "channel": "jLcs2",
      "channel_id": "103577259"
     },
     {
      "title": "sfam... fake?",
-     "views": 4314,
+     "views": 5341,
      "channel": "Liam",
      "channel_id": "169491306"
     },
     {
-     "title": "67",
-     "views": 4150,
-     "channel": "martinnecas",
-     "channel_id": "735229112"
+     "title": "jL 1v5 ACE",
+     "views": 2824,
+     "channel": "jLcs2",
+     "channel_id": "103577259"
     },
     {
-     "title": "1v4 deagle PR",
-     "views": 2785,
+     "title": "Christmas gold 2",
+     "views": 2188,
+     "channel": "ArrowCS",
+     "channel_id": "514775924"
+    },
+    {
+     "title": "u thy kari",
+     "views": 2000,
+     "channel": "juanflatroo",
+     "channel_id": "232850946"
+    },
+    {
+     "title": "g",
+     "views": 1625,
      "channel": "tired7373",
      "channel_id": "1298646719"
     },
     {
-     "title": "only need 2 bullets",
-     "views": 2674,
-     "channel": "jLcs2",
-     "channel_id": "103577259"
-    },
-    {
-     "title": "misslick",
-     "views": 2619,
-     "channel": "jLcs2",
-     "channel_id": "103577259"
-    },
-    {
-     "title": "jL 1v5 ACE",
-     "views": 1989,
-     "channel": "jLcs2",
-     "channel_id": "103577259"
-    },
-    {
-     "title": "necas csko",
-     "views": 1951,
-     "channel": "martinnecas",
-     "channel_id": "735229112"
-    },
-    {
-     "title": "Christmas gold 2",
-     "views": 1872,
+     "title": "Christmas GOLD 3",
+     "views": 1464,
      "channel": "ArrowCS",
      "channel_id": "514775924"
+    },
+    {
+     "title": "arrow retires",
+     "views": 1410,
+     "channel": "ArrowCS",
+     "channel_id": "514775924"
+    },
+    {
+     "title": "top con smoke",
+     "views": 1322,
+     "channel": "nocriesof",
+     "channel_id": "1370325422"
+    }
+   ]
+  },
+  {
+   "id": "27546",
+   "name": "World of Tanks",
+   "clips_scanned": 60,
+   "views": 31147,
+   "top": [
+    {
+     "title": "Aggressive flank",
+     "views": 2747,
+     "channel": "QuickyBaby",
+     "channel_id": "30623831"
+    },
+    {
+     "title": "QB in high spirits",
+     "views": 1676,
+     "channel": "QuickyBaby",
+     "channel_id": "30623831"
+    },
+    {
+     "title": "irl husky vs WOT",
+     "views": 1389,
+     "channel": "skill4ltu",
+     "channel_id": "110775952"
+    },
+    {
+     "title": "3r Incident :Skull:",
+     "views": 1052,
+     "channel": "GotYouBaby",
+     "channel_id": "132092863"
+    },
+    {
+     "title": "one in a million",
+     "views": 1017,
+     "channel": "iyouxin",
+     "channel_id": "204388426"
+    },
+    {
+     "title": "tel aviv residents",
+     "views": 1004,
+     "channel": "Dakillzor",
+     "channel_id": "25722719"
+    },
+    {
+     "title": "HE CAN PLAY!!!!!!!",
+     "views": 959,
+     "channel": "skill4ltu",
+     "channel_id": "110775952"
+    },
+    {
+     "title": "Engage ram mode in Kust",
+     "views": 896,
+     "channel": "TalkTo_MeGoose",
+     "channel_id": "21547838"
+    },
+    {
+     "title": "U ARE GOIN WITH ME",
+     "views": 838,
+     "channel": "QuickyBaby",
+     "channel_id": "30623831"
+    },
+    {
+     "title": "15-15",
+     "views": 821,
+     "channel": "skill4ltu",
+     "channel_id": "110775952"
     }
    ]
   },
@@ -889,374 +957,331 @@
    "id": "491487",
    "name": "Dead by Daylight",
    "clips_scanned": 65,
-   "views": 26715,
+   "views": 30421,
    "top": [
     {
      "title": "skermz was the hero Jason needed",
-     "views": 1528,
+     "views": 2216,
      "channel": "Skermz",
      "channel_id": "66967230"
     },
     {
      "title": "Clipped by DweetZeppelin",
-     "views": 1147,
+     "views": 1791,
      "channel": "Hens",
      "channel_id": "37751556"
     },
     {
-     "title": "INVICTUS | Pedror Blight vs FallenArt Nurse Showcase by @motaz1v1 | !discord !exitlag !team | #DBDCreator | 85🏆",
-     "views": 1138,
-     "channel": "InvicPedro",
-     "channel_id": "268528571"
-    },
-    {
      "title": "demon dh",
-     "views": 1079,
+     "views": 1585,
      "channel": "spitzzxalt",
      "channel_id": "1161516278"
     },
     {
-     "title": "It been rough few minutes",
-     "views": 810,
-     "channel": "Zerbs",
-     "channel_id": "116142296"
+     "title": "\"You're not interrupting this gen love\"",
+     "views": 1386,
+     "channel": "olivialhx",
+     "channel_id": "531416406"
     },
     {
      "title": "Zubats are Blind",
-     "views": 701,
+     "views": 851,
      "channel": "ZubatLEL",
      "channel_id": "131376461"
     },
     {
-     "title": "Dead HARD! .... Trap.",
-     "views": 677,
-     "channel": "TheFancieMan",
-     "channel_id": "809483167"
+     "title": "MERRY ARTMAS | #DBDCREATOR | CODE: EGIRL",
+     "views": 849,
+     "channel": "AbolishEGirls",
+     "channel_id": "488916600"
+    },
+    {
+     "title": "I thought I was the ghost",
+     "views": 798,
+     "channel": "LittleSpaceRock",
+     "channel_id": "158126658"
     },
     {
      "title": "BRO IS BUNZ",
-     "views": 633,
+     "views": 792,
      "channel": "Zerbs",
      "channel_id": "116142296"
     },
     {
+     "title": "111",
+     "views": 689,
+     "channel": "Angelz",
+     "channel_id": "476830379"
+    },
+    {
      "title": "I'm going down down",
-     "views": 593,
+     "views": 683,
      "channel": "Joeyscreamz",
      "channel_id": "133631577"
-    },
-    {
-     "title": "!DROPS🟢GIVE ME BP🟢!gs !yt !discord🟢#DBDCreator",
-     "views": 588,
-     "channel": "socksish",
-     "channel_id": "1111930352"
     }
    ]
   },
   {
-   "id": "498566",
-   "name": "Slots",
-   "clips_scanned": 42,
-   "views": 26174,
+   "id": "771448419",
+   "name": "AION 2",
+   "clips_scanned": 59,
+   "views": 18153,
    "top": [
     {
-     "title": "Nice win on Sugar Megarush",
-     "views": 1861,
-     "channel": "Lobanjicaa",
-     "channel_id": "126902046"
+     "title": "3/4",
+     "views": 1828,
+     "channel": "TheWhelps",
+     "channel_id": "41556524"
     },
     {
-     "title": "🏆 18+ NEED SANTA TO DROP A MAX WIN !rainbet 🏆  | 🚨 GET IN HERE 🚨 | !twitter !ig !maps",
-     "views": 1708,
-     "channel": "faxuty",
-     "channel_id": "148561738"
+     "title": "RIGGED",
+     "views": 1204,
+     "channel": "Arthars",
+     "channel_id": "44692825"
     },
     {
-     "title": "damn",
-     "views": 1545,
-     "channel": "MitchJones",
-     "channel_id": "26194208"
+     "title": "Don't let them COME on your friends",
+     "views": 1104,
+     "channel": "allecakes",
+     "channel_id": "434734417"
     },
     {
-     "title": "BANG",
-     "views": 1451,
-     "channel": "faxuty",
-     "channel_id": "148561738"
+     "title": "We're up big",
+     "views": 919,
+     "channel": "SOLIDFPS",
+     "channel_id": "97782735"
     },
     {
-     "title": "Kira Jones",
-     "views": 1421,
-     "channel": "MitchJones",
-     "channel_id": "26194208"
+     "title": "santa is real",
+     "views": 852,
+     "channel": "jenny",
+     "channel_id": "61770627"
     },
     {
-     "title": ".",
-     "views": 1323,
-     "channel": "faxuty",
-     "channel_id": "148561738"
+     "title": "SorcStigma",
+     "views": 703,
+     "channel": "Stoopzz",
+     "channel_id": "138600347"
     },
     {
-     "title": "Nice win on 5 Lions Megaways",
-     "views": 1207,
-     "channel": "MitchJones",
-     "channel_id": "26194208"
+     "title": "macro s2 glad",
+     "views": 614,
+     "channel": "Kanonxo",
+     "channel_id": "69214305"
     },
     {
-     "title": "Another win in sugar f rush",
-     "views": 1046,
-     "channel": "JetMax420",
-     "channel_id": "934460941"
+     "title": "Holy",
+     "views": 569,
+     "channel": "j0eitv",
+     "channel_id": "1100086496"
     },
     {
-     "title": "Nice win on Le Bandit",
-     "views": 899,
-     "channel": "faxuty",
-     "channel_id": "148561738"
+     "title": "Could make Us east account",
+     "views": 554,
+     "channel": "fanfan",
+     "channel_id": "596031520"
     },
     {
-     "title": "65 lax brute force 2",
-     "views": 806,
-     "channel": "magiemaz",
-     "channel_id": "943154228"
+     "title": "LMAO",
+     "views": 536,
+     "channel": "Arthars",
+     "channel_id": "44692825"
     }
    ]
   },
   {
-   "id": "23020",
-   "name": "ROBLOX",
-   "clips_scanned": 33,
-   "views": 22086,
+   "id": "499973",
+   "name": "Always On",
+   "clips_scanned": 72,
+   "views": 13167,
    "top": [
     {
-     "title": "peak",
-     "views": 4637,
-     "channel": "autumnxfalls",
-     "channel_id": "615587657"
+     "title": "hhhh",
+     "views": 1985,
+     "channel": "qoqsik247",
+     "channel_id": "1517921931"
     },
     {
-     "title": "Scared",
-     "views": 3814,
-     "channel": "cam2r",
-     "channel_id": "842475656"
+     "title": "Scar healing",
+     "views": 1125,
+     "channel": "christinaandamberoffline",
+     "channel_id": "1613128968"
     },
     {
-     "title": "I'm going to die. I'm going to die. I'm going to die.",
-     "views": 1023,
-     "channel": "KreekCraft",
-     "channel_id": "51850283"
-    },
-    {
-     "title": "bro",
-     "views": 813,
-     "channel": "RoThugz",
-     "channel_id": "431792605"
-    },
-    {
-     "title": "RIP Yumi",
-     "views": 763,
-     "channel": "Yumi",
-     "channel_id": "92490777"
-    },
-    {
-     "title": "Autuman falls getting scared 🙀",
+     "title": "qa",
      "views": 697,
-     "channel": "autumnxfalls",
-     "channel_id": "615587657"
+     "channel": "TheBurntPeanut_247",
+     "channel_id": "1305342529"
     },
     {
-     "title": "WTF WAS THAT LOL",
-     "views": 596,
-     "channel": "wPopoff",
-     "channel_id": "634553664"
+     "title": "WTF tho",
+     "views": 692,
+     "channel": "qoqsik247",
+     "channel_id": "1517921931"
     },
     {
-     "title": "LMAOOO",
-     "views": 561,
-     "channel": "Dol9hin",
-     "channel_id": "691865585"
+     "title": "shroom pic",
+     "views": 472,
+     "channel": "qoqsik247",
+     "channel_id": "1517921931"
     },
     {
-     "title": "My grandma will push me down a hill and tell me not to run into anything",
-     "views": 551,
-     "channel": "KreekCraft",
-     "channel_id": "51850283"
+     "title": "anime reps",
+     "views": 457,
+     "channel": "RdcWaitingRoom_",
+     "channel_id": "1242487781"
     },
     {
-     "title": "XDD",
-     "views": 548,
-     "channel": "sylvee",
-     "channel_id": "175383693"
-    }
-   ]
-  },
-  {
-   "id": "491168",
-   "name": "Clash Royale",
-   "clips_scanned": 33,
-   "views": 19565,
-   "top": [
-    {
-     "title": "BEING A SOLDIER IS LIKE PLAYING COD… EXCEPT THERE'S NO RESPAWN 🪖",
-     "views": 10040,
-     "channel": "Tminnzy",
-     "channel_id": "136192832"
+     "title": "Едет",
+     "views": 446,
+     "channel": "qoqsik247",
+     "channel_id": "1517921931"
     },
     {
-     "title": "залетит?",
-     "views": 2282,
-     "channel": "dqnchikz2",
-     "channel_id": "1615696617"
+     "title": "Kisses",
+     "views": 391,
+     "channel": "christinaandamberoffline",
+     "channel_id": "1613128968"
     },
     {
-     "title": "goat says i have good reaction time",
-     "views": 677,
-     "channel": "mohamedlightcr",
-     "channel_id": "751562865"
+     "title": "24/7 RERUN @Suzy 🟡 VODS | CAMPING | IRL | GAMING 🟡",
+     "views": 357,
+     "channel": "suzy_247",
+     "channel_id": "167780068"
     },
     {
-     "title": "Flesh ChaCha is only a dream...She can't hurt you",
-     "views": 658,
-     "channel": "ChaChaYourVmom",
-     "channel_id": "744183841"
-    },
-    {
-     "title": "🥇Raising $5,000 for Quest to Conquer Cancer🥇!Charity !Incenvites🥇",
-     "views": 520,
-     "channel": "Juicy",
-     "channel_id": "123721524"
-    },
-    {
-     "title": "Baby Gundo",
-     "views": 507,
-     "channel": "Legundo",
-     "channel_id": "46327303"
-    },
-    {
-     "title": "can't pause an online game",
-     "views": 468,
-     "channel": "MegalodonVT",
-     "channel_id": "810617325"
-    },
-    {
-     "title": "does alt tolerrate women ??????????",
+     "title": "that is NOT a from having to pee",
      "views": 338,
-     "channel": "ALT3sevens",
-     "channel_id": "62547719"
-    },
-    {
-     "title": "BY ONE!!!!!",
-     "views": 301,
-     "channel": "Hunter_CR_",
-     "channel_id": "1004135325"
-    },
-    {
-     "title": "Sneaky Xbow",
-     "views": 274,
-     "channel": "mohamedlightcr",
-     "channel_id": "751562865"
-    }
-   ]
-  },
-  {
-   "id": "29595",
-   "name": "Dota 2",
-   "clips_scanned": 9,
-   "views": 10889,
-   "top": [
-    {
-     "title": "The best gameplay in 2026",
-     "views": 3069,
-     "channel": "dubudota",
-     "channel_id": "173950952"
-    },
-    {
-     "title": "9class",
-     "views": 1815,
-     "channel": "dota2ti",
-     "channel_id": "35630634"
-    },
-    {
-     "title": "Dendi kokkinos apo darkyy pinei tsagaki",
-     "views": 1133,
-     "channel": "Dendi",
-     "channel_id": "39176440"
-    },
-    {
-     "title": "Casual spellcasting",
-     "views": 940,
-     "channel": "w33haa",
-     "channel_id": "34405377"
-    },
-    {
-     "title": "Maintaining slight impact",
-     "views": 925,
-     "channel": "w33haa",
-     "channel_id": "34405377"
-    },
-    {
-     "title": "mortii lui de organ",
-     "views": 883,
-     "channel": "Ar1sedota",
-     "channel_id": "44594187"
-    },
-    {
-     "title": "teamfights",
-     "views": 746,
-     "channel": "w33haa",
-     "channel_id": "34405377"
-    },
-    {
-     "title": "Enemy lionized",
-     "views": 707,
-     "channel": "w33haa",
-     "channel_id": "34405377"
-    },
-    {
-     "title": "nice force (I am deaf.)",
-     "views": 671,
-     "channel": "Dendi",
-     "channel_id": "39176440"
-    }
-   ]
-  },
-  {
-   "id": "509663",
-   "name": "Special Events",
-   "clips_scanned": 4,
-   "views": 7391,
-   "top": [
-    {
-     "title": "TVMogged",
-     "views": 3932,
-     "channel": "Elajjaz",
-     "channel_id": "26921830"
-    },
-    {
-     "title": "What a time for a raid",
-     "views": 1430,
-     "channel": "Yoclesh",
-     "channel_id": "170825002"
-    },
-    {
-     "title": "BeagleQuwa",
-     "views": 1277,
-     "channel": "Aquwa",
-     "channel_id": "996756981"
-    },
-    {
-     "title": "cute noise",
-     "views": 752,
-     "channel": "SaltySoya",
-     "channel_id": "583196385"
+     "channel": "xQc247",
+     "channel_id": "1530094543"
     }
    ]
   },
   {
    "id": "32982",
    "name": "Grand Theft Auto V",
-   "clips_scanned": 0,
-   "views": 0,
-   "top": []
+   "clips_scanned": 1,
+   "views": 8822,
+   "top": [
+    {
+     "title": "peak pd",
+     "views": 8822,
+     "channel": "ster",
+     "channel_id": "23257020"
+    }
+   ]
+  },
+  {
+   "id": "29595",
+   "name": "Dota 2",
+   "clips_scanned": 6,
+   "views": 6918,
+   "top": [
+    {
+     "title": "9class",
+     "views": 2372,
+     "channel": "dota2ti",
+     "channel_id": "35630634"
+    },
+    {
+     "title": "Dendi kokkinos apo darkyy pinei tsagaki",
+     "views": 1504,
+     "channel": "Dendi",
+     "channel_id": "39176440"
+    },
+    {
+     "title": "Enemy lionized",
+     "views": 889,
+     "channel": "w33haa",
+     "channel_id": "34405377"
+    },
+    {
+     "title": "teamfights",
+     "views": 847,
+     "channel": "w33haa",
+     "channel_id": "34405377"
+    },
+    {
+     "title": "Halal gameplay",
+     "views": 660,
+     "channel": "w33haa",
+     "channel_id": "34405377"
+    },
+    {
+     "title": "Value buyback for carry",
+     "views": 646,
+     "channel": "w33haa",
+     "channel_id": "34405377"
+    }
+   ]
+  },
+  {
+   "id": "510218",
+   "name": "Among Us",
+   "clips_scanned": 19,
+   "views": 1527,
+   "top": [
+    {
+     "title": "Dolphin lynxy",
+     "views": 320,
+     "channel": "Helheim_Lynx",
+     "channel_id": "834236779"
+    },
+    {
+     "title": "LMFAO THIS IS AMAZING",
+     "views": 130,
+     "channel": "bowuh",
+     "channel_id": "535981997"
+    },
+    {
+     "title": "Lynx takes his meds early followed by ominous alarm",
+     "views": 110,
+     "channel": "Helheim_Lynx",
+     "channel_id": "834236779"
+    },
+    {
+     "title": "GIVEAWAY+  EXCLUSIVE DROPS | 💙 GIVEAWAY TODAY; Open Lobbies 4 YOU💙 | ⭐ !TICKET TO ENTER | | 💬 !DISCORD | 🌐 !GG",
+     "views": 104,
+     "channel": "Vigi",
+     "channel_id": "150267337"
+    },
+    {
+     "title": "CARD SWIPE | 🩷 I'VE MISSED YALL. PLAY WITH ME. DBD INTO AMONG US/RIVALS? (by twinkies_neverdie)",
+     "views": 95,
+     "channel": "earthtoEJ",
+     "channel_id": "1096346884"
+    },
+    {
+     "title": "m",
+     "views": 78,
+     "channel": "dojacattington",
+     "channel_id": "415108429"
+    },
+    {
+     "title": "a classic 'he said, they said",
+     "views": 78,
+     "channel": "alpharad",
+     "channel_id": "75508096"
+    },
+    {
+     "title": "Melted Away",
+     "views": 73,
+     "channel": "DumbDog",
+     "channel_id": "31736255"
+    },
+    {
+     "title": "PX HAS THE BIGGEST BRAIN",
+     "views": 65,
+     "channel": "bowuh",
+     "channel_id": "535981997"
+    },
+    {
+     "title": "stats wise its always rex",
+     "views": 53,
+     "channel": "Scromf9001",
+     "channel_id": "57504439"
+    }
+   ]
   }
  ]
 }
